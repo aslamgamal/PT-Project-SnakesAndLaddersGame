@@ -103,11 +103,14 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 
-	///TODO: Add code here to 
+	///TODO: Add code here to #DONE
 	// 1- Call GetInteger Function and receive its returned integer
+	int i = pIn->GetInteger();
 	// 2- Print it in the status bar in this format:   You Entered: 116
+	pOut->PrintMessage("You Entered: ", i);
 	//    (assuming the entered number is 116)
 	// 3- Call GetPointClicked() function
+	pIn->GetPointClicked();
 
 
 
@@ -120,11 +123,16 @@ int main()
 	pIn->GetPointClicked(x,y);	//Wait for any click
 
 
-	///TODO: Add code here to 
+	///TODO: Add code here to   #DONE
 	// 1- Call function GetCellClicked
 	// 2- Print on the status bar the vCell and hCell of the clicked cell
 	// 3- Repeat Step 1 and 2 five times
 
+	for (int i = 0; i < 5; i++)
+	{
+		pIn->GetCellClicked();
+		pOut->PrintMessage(x, y);
+	}
 
 
 	pOut->PrintMessage("FINISHED - (GetCellClicked) Test, Click to continue");
@@ -139,8 +147,11 @@ int main()
 
 	///TODO: Add code here to 
 	// 1- Read a string from the user on the status bar
+	string s = pIn->GetString();
 	// 2- After reading the string clear the status bar
+	ClearStatusBar();
 	// 3- print on the status bar "You Entered: " then print the string
+	pOut->PrintMessage("You Entered: ", s);
 	// NOTE: GetString() is already implemented. It is just required from you to call it
 
 
