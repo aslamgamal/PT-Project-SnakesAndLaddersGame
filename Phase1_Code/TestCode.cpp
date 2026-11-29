@@ -1,6 +1,7 @@
 #include "Input.h"
 #include "Output.h"
-
+#include "CellPosition.h"
+#include "UI_Info.h"
 //This is a test code to test the Input and Output classes
 
 int main()
@@ -172,13 +173,29 @@ int main()
 
 	CellPosition cellpos_1(0, 0);
 
-	///TODO:
+	///TODO: #DONE
 	// 1- Ask user to enter an integer and read it using GetInteger()
-	// 2- Call SetVCell() of cellpos_1 with that integer
-	// 3- Print GetVCell() of cellpos_1 as follows: "Now the vCell = 5" (assuming the entered integer is 5)
-	// 4- Call GetPointClicked()
+	for (int i = 0; i < 5; i++) 
+	{
+		int i2 = pIn->GetInteger();
+		// 2- Call SetVCell() of cellpos_1 with that integer
+		cellpos_1.SetVCell(i2);
+		// 3- Print GetVCell() of cellpos_1 as follows: "Now the vCell = 5" (assuming the entered integer is 5)
+		int v1 = cellpos_1.VCell();
+		pOut->PrintMessage("Now the vCell = ", v1);
+		// 4- Call GetPointClicked()
+		pIn->GetPointClicked();
+	}
 	// 5- Repeat the above steps FIVE TIMES
 	// 6- Repeat all the above steps to test SetHCell() function instead with the needed modifications
+	for (int i = 0; i < 5; i++)
+	{
+		int i2 = pIn->GetInteger();
+		cellpos_1.SetHCell(i2);
+		int v1 = cellpos_1.HCell();
+		pOut->PrintMessage("Now the vCell = ", v1);
+		pIn->GetPointClicked();
+	}
 
 	pOut->PrintMessage("FINISHED - (Setters with Validation) Test, Click to continue");
 	pIn->GetPointClicked(x,y);	//Wait for any click
