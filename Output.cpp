@@ -92,8 +92,9 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 	///TODO: implement the following function as described in Output.h file
 	
 	// Hint: use HCell of the passed cellPos and UI.CellWidth
+	return cellPos.HCell() * UI.CellWidth;
 
-	return 0; // this line should be changed with your implementation
+	// this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -101,10 +102,10 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
 	///TODO: implement the following function as described in Output.h file
-
 	// Hint: use VCell of the passed cellPos, UI.CellHeight, and UI.ToolBarHeight
+	// this line should be changed with your implementation
+	return UI.ToolBarHeight + cellPos.VCell() * UI.CellHeight;
 
-	return 0; // this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -220,12 +221,12 @@ void Output::CreatePlayModeToolBar() const
 	// ** MAKE SURE THAT THE IMAGES ARE .JPG FILES **
 	string MenuItemImages[PLAY_ITM_COUNT];
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
+	MenuItemImages[ITM_INPUT_DICE] = "images\\input_dice_value.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\new_game.jpg";
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
 
 	///TODO: Prepare images for each menu item and add it to the list
-
-
-
+	
 	// Draw menu item one image at a time
 	for(int i=0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i*UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
@@ -259,7 +260,8 @@ void Output::PrintPlayersInfo(string info)
 	int w=0, h=0;
 
 	///TODO: Calculate the Width and Height of the string if drawn using the current font 
-	
+	pWind->GetStringSize(w, h, info);
+
 	// Hint: (Use GetStringSize() window function on variable: info) 
 	//        to set the "w" and "h" variables with its width and height
 	
@@ -268,6 +270,7 @@ void Output::PrintPlayersInfo(string info)
 	int x = UI.width - w - 20; // space 20 before the right-side of the window
 	                           // ( - w ) because x is the coordinate of the start point of the string (upper left)
 	int y = (UI.ToolBarHeight - h) / 2; // in the Middle of the toolbar height
+    pWind->DrawString(x, y, info);
 
 
 	///TODO: Draw the string "info" in the specified location (x, y)
