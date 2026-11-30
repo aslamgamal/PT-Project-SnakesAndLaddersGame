@@ -305,7 +305,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 		pWind->SetBrush(UI.CellColor_NoCard);
 
 	///TODO: in the next line, or || the other chess card codes: "QUN", etc.
-	else if (cardCode == "KNG" || cardCode=="QUN" || cardCode=="ROk" || cardCode=="NYT")
+	else if (cardCode == "KNG" || cardCode=="QUN" || cardCode=="ROK" || cardCode=="NYT")
 		///TODO: set brush with UI.CellColor_HasChessCard
 		pWind->SetBrush(UI.CellColor_HasChessCard);
 	else // means if a normal card
