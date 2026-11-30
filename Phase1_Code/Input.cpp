@@ -48,7 +48,6 @@ int Input::GetInteger(Output *pO) const
 	///TODO: implement the GetInteger function as described in Input.h file 
 	//       using function GetString() defined above and function stoi()
 	string s = GetString(pO);
-	int i = stoi(s);
 	try
 	{
 		return stoi(s);
