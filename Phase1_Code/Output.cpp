@@ -361,6 +361,9 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 		return;
 	}
 
+	if (!cellPos.IsValidCell()){
+		return;
+	}
 	// Get the X & Y coordinates of the start point of the cell (its upper left corner)
 	int cellStartX = GetCellStartX(cellPos);
 	int cellStartY = GetCellStartY(cellPos);
