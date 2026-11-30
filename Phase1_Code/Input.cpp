@@ -128,6 +128,8 @@ ActionType Input::GetUserAction() const
 				case ITM_INPUT_DICE: return INPUT_DICE;
 				case ITM_NEW_GAME: return NEW_GAME;
 				case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;	// just for now ==> This should be updated
+
+				default: return EMPTY;
 			}
 		}
 		// [2] User clicks on the grid area
