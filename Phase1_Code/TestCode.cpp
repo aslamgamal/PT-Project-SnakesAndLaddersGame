@@ -325,11 +325,10 @@ int main()
 
 			///TODO:  Call Function (PrintPlayersInfo) of Class Output with a string similar to 
 			//        the one given in the screenshot of project document
-			string s = "P1(" + to_string(player_pos1.HCell()) +
-				", " + to_string(player_pos1.VCell()) + "), P2(" + to_string(player_pos2.HCell()) +", "+ to_string(player_pos2.VCell()) +
-				"), P3(" + +to_string(player_pos3.HCell()) + ", " + to_string(player_pos3.VCell()) +
+			pOut->PrintPlayersInfo("P1(" + to_string(player_pos1.HCell()) +
+				", " + to_string(player_pos1.VCell()) + "), P2(" + to_string(player_pos2.HCell()) + ", " + to_string(player_pos2.VCell()) +
+				"), P3(" + to_string(player_pos3.HCell()) + ", " + to_string(player_pos3.VCell()) +
 				")");
-			pOut->PrintPlayersInfo(s);
 			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			pOut->CreatePlayModeToolBar();
 			break;
