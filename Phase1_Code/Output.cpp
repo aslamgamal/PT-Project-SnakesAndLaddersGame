@@ -121,7 +121,7 @@ void Output::DrawCardCode(const CellPosition & cellPos, string cardCode) const
 	int y = cellStartY + 0.15 * UI.CellHeight;
 
 	// Set pen and font before drawing the string on the window
-	pWind->SetPen(UI.UI.CardCodeColor);
+	pWind->SetPen(UI.CardCodeColor);
 	pWind->SetFont(UI.CardCodeFont, BOLD , BY_NAME, "Comic Sans MS");  
 	
 	///TODO: Draw the string of cardCode in the location (x,y) - one line of code
