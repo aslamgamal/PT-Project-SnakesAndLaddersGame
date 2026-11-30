@@ -250,7 +250,7 @@ void Output::PrintMessage(string msg) const	//Prints a message on status bar
 void Output::PrintPlayersInfo(string info)
 {
 	///TODO: Clear what was written on the toolbar
-
+	CreatePlayModeToolBar();
 	// Hint: call the output function that clears the play mode toolbar
 
 	// Set the pen and font before drawing the string on the window
