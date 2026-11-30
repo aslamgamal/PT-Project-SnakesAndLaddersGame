@@ -226,6 +226,7 @@ int main()
 		CellPosition pos(vCell, hCell);
 		string s = to_string(pos.GetCellNum());
 		pOut->PrintMessage("Cell Number: " + s);
+		pIn->GetPointClicked(x, y);
 	}
 
 	pOut->PrintMessage("FINISHED - (GetCellNumFromPosition) Test, Click to continue");
