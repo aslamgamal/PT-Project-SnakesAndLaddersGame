@@ -49,11 +49,18 @@ int Input::GetInteger(Output *pO) const
 	//       using function GetString() defined above and function stoi()
 	string s = GetString(pO);
 	int i = stoi(s);
-
+	try
+	{
+		return stoi(s);
+	}
+	catch (...)   // invalid_argument or out_of_range
+	{
+		return -1;
+	};
 
 	// Note: stoi(s) converts string s into its equivalent integer (for example, "55" is converted to 55)
 
-	return i; // this line should be changed with your implementation
+	 // this line should be changed with your implementation
 }
 
 //								Game  Functions									        //
