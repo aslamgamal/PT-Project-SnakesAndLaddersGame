@@ -47,18 +47,25 @@ int main()
 	CellPosition card_nyt(4, 5); // assume card code is : NYT  (chess card),  cellNum 50
 
 
-	///TODO: Call Function DrawCell of Class Ouput Multiple Times
+	///TODO: (#DONE) Call Function DrawCell of Class Ouput Multiple Times
 	///       to draw cells in the cell positions declared above
 	///       with their respective card codes:LDR, etc.
+	pOut->DrawCell(card_ldr, "LDR",false);
+	pOut->DrawCell(card_cel, "CEL", false);
+	pOut->DrawCell(card_dic, "DIC", false);
+	pOut->DrawCell(card_kng, "KNG", false);
+	pOut->DrawCell(card_nyt, "NYT", false);
 
 
 	pOut->PrintMessage("Highlighting cell number 1 and 99,  Click to continue");
 	pIn->GetPointClicked(x, y);	//Wait for any click
 
 
-	///TODO: Call Function DrawCell of Class Ouput Multiple Times
+	///TODO: (#DONE) Call Function DrawCell of Class Ouput Multiple Times
 	///       to highlight cell number 1 and 99: card_dic and card_cel
 
+	pOut->DrawCell(card_dic, "DIC", true);
+	pOut->DrawCell(card_cel, "CEL", true);
 
 	pOut->PrintMessage("FINISHED - Drawing (Cells with CARDS) + Highlighted Test,  Click to continue");
 	pIn->GetPointClicked(x, y);	//Wait for any click
@@ -77,13 +84,21 @@ int main()
 	///TODO: Call Function DrawPlayer of Class Ouput Multiple Times
 	///       to draw the following players:
 	///       playerNum (0) with color (PlayerColors[0] defined in UI object) in cell position (player_pos1 declared above) 
+	pOut->DrawPlayer(player_pos1, 0, UI.PlayerColors[0]);
 	///       playerNum (1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos1 declared above) 
+	pOut->DrawPlayer(player_pos1, 1, UI.PlayerColors[1]);
 	///       playerNum (2) with color (PlayerColors[2] defined in UI object) in cell position (player_pos1 declared above) 
+	pOut->DrawPlayer(player_pos1, 2, UI.PlayerColors[2]);
 	///       playerNum (3) with color (PlayerColors[3] defined in UI object) in cell position (player_pos1 declared above) 
-	///       playerNum (0) with color (PlayerColors[0] defined in UI object) in cell position (player_pos2 declared above) 
-	///       playerNum (1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
+	pOut->DrawPlayer(player_pos1, 3, UI.PlayerColors[3]);
+	///       playerNum (0) with color (PlayerColors[0] defined in UI object) in cell position (player_pos2 declared above)
+	pOut->DrawPlayer(player_pos2, 0, UI.PlayerColors[0]);
+	///       playerNum (1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above)
+	pOut->DrawPlayer(player_pos3, 1, UI.PlayerColors[1]);
 	///       playerNum (5) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
+	pOut->DrawPlayer(player_pos3, 5, UI.PlayerColors[1]);
 	///       playerNum (-1) with color (PlayerColors[1] defined in UI object) in cell position (player_pos3 declared above) 
+	pOut->DrawPlayer(player_pos3, -1, UI.PlayerColors[1]);
 	///       Note that some of the above player positions and player numbers are (INVALID) --> for testing the validation conditions
 
 
@@ -210,7 +225,7 @@ int main()
 	pOut->PrintMessage("4.2- (GetCellNumFromPosition) Test, Click to continue");
 	pIn->GetPointClicked(x, y);	//Wait for any click
 
-	/// TODO:
+	/// TODO: #DONE
 	// 1- Read from user two integers representing vCell and hCell
 	// 2- Creates a CellPosition object of them
 	// 3- Use the function GetCellNum() to get the corresponding Cell Number (it used function : GetCellNumFromPosition() inside it)
@@ -226,6 +241,7 @@ int main()
 		CellPosition pos(vCell, hCell);
 		string s = to_string(pos.GetCellNum());
 		pOut->PrintMessage("Cell Number: " + s);
+		pIn->GetPointClicked(x, y);
 	}
 
 	pOut->PrintMessage("FINISHED - (GetCellNumFromPosition) Test, Click to continue");
@@ -234,12 +250,26 @@ int main()
 	pOut->PrintMessage("4.3- (GetCellPositionFromNum) Test, Click to continue");
 	pIn->GetPointClicked(x, y);	//Wait for any click
 
-	/// TODO:
+	/// TODO: #DONE
 	// 1- Read from user one integer representing cellNum
 	// 2- Creates a CellPosition object of that integer using that constructor: CellPosition (int cellNum);
 	//   --> it uses the function : GetCellPositionFromNum () inside it
 	// 4- Print the Cell vCell and hCell on the status bar
 	// 5- Repeat the above steps Five TIMES
+
+	for (int i = 0;i < 5;i++)
+	{
+		pOut->PrintMessage("Input Cell Number: ");
+		int cellNum = pIn->GetInteger(pOut);
+		CellPosition pos(cellNum);
+		int v1 = pos.VCell();
+		int h1 = pos.HCell();
+		string v1s = to_string(v1);
+		string h1s = to_string(h1);
+		pOut->PrintMessage("Now the VCell: " + v1s + " and the HCell: " + h1s);
+		pIn->GetPointClicked(x, y);
+
+	}
 
 	pOut->PrintMessage("FINISHED - (GetCellPositionFromNum) Test, Click to continue");
 	pIn->GetPointClicked(x, y);	//Wait for any click
@@ -252,7 +282,7 @@ int main()
 
 	ActionType ActType;
 
-	///TODO:  
+	///TODO:  (#DONE)
 	//You must add a case for EACH action (both Create-Grid mode and Game mode actions)
 	//Add cases for the missing actions below
 	do
@@ -264,7 +294,30 @@ int main()
 		case ADD_CARD:
 			pOut->PrintMessage("Action: ADD_CARD , Click anywhere");
 			break;
-
+		case SELECT_CARD:
+			pOut->PrintMessage("Action: SELECT_CARD , Click anywhere");
+			break;
+		case COPY_CARD:
+			pOut->PrintMessage("Action: COPY_CARD , Click anywhere");
+			break;
+		case PASTE_CARD:
+			pOut->PrintMessage("Action: PASTE_CARD , Click anywhere");
+			break;
+		case DELETE_CARD:
+			pOut->PrintMessage("Action: DELETE_CARD , Click anywhere");
+			break;
+		case MOVE_CARD:
+			pOut->PrintMessage("Action: MOVE_CARD , Click anywhere");
+			break;
+		case SHUFFLE_CARD:
+			pOut->PrintMessage("Action: SHUFFLE_CARD , Click anywhere");
+			break;
+		case SAVE_GRID:
+			pOut->PrintMessage("Action: SAVE_GRID , Click anywhere");
+			break;
+		case OPEN_GRID:
+			pOut->PrintMessage("Action: OPEN_GRID , Click anywhere");
+			break;
 		case EXIT:
 			break;
 
@@ -272,18 +325,27 @@ int main()
 
 			///TODO:  Call Function (PrintPlayersInfo) of Class Output with a string similar to 
 			//        the one given in the screenshot of project document
-		
-		
+			string s = "P1(" + to_string(player_pos1.HCell()) +
+				", " + to_string(player_pos1.VCell()) + "), P2(" + to_string(player_pos2.HCell()) +", "+ to_string(player_pos2.VCell()) +
+				"), P3(" + +to_string(player_pos3.HCell()) + ", " + to_string(player_pos3.VCell()) +
+				")");
+			pOut->PrintPlayersInfo(s);
 			pOut->PrintMessage("Action: TO_PLAY_MODE , Click anywhere");
 			pOut->CreatePlayModeToolBar();
 			break;
 
 
-			///TODO:  ADD Cases similarly for ALL the remaining actions of DESIGN Mode
+			///TODO: (#DONE) ADD Cases similarly for ALL the remaining actions of DESIGN Mode
 
 
 		case ROLL_DICE:
 			pOut->PrintMessage("Action: ROLL_DICE , Click anywhere");
+			break;
+		case INPUT_DICE:
+			pOut->PrintMessage("Action: INPUT_DICE , Click anywhere");
+			break;
+		case NEW_GAME:
+			pOut->PrintMessage("Action: NEW_GAME , Click anywhere");
 			break;
 
 		case TO_DESIGN_MODE:
@@ -292,7 +354,7 @@ int main()
 			break;
 
 
-			///TODO:  ADD Cases similarly for ALL the remaining actions of PLAY Mode
+			///TODO: (#DONE) ADD Cases similarly for ALL the remaining actions of PLAY Mode
 
 		}
 	} while (ActType != EXIT);

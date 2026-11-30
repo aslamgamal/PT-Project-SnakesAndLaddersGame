@@ -65,7 +65,7 @@ int CellPosition::HCell() const
 bool CellPosition::IsValidCell() const 
 {
 	///TODO: Implement this function as described in the .h file
-	if (vCell<0 || vCell>10 || hCell<0 || hCell>8)
+	if (vCell<0 || vCell>8 || hCell<0 || hCell>10)
 		return false;
 	return true; // this line sould be changed with your implementation
 }

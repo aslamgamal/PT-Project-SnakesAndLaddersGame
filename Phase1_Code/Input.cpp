@@ -48,12 +48,18 @@ int Input::GetInteger(Output *pO) const
 	///TODO: implement the GetInteger function as described in Input.h file 
 	//       using function GetString() defined above and function stoi()
 	string s = GetString(pO);
-	int i = stoi(s);
-
+	try
+	{
+		return stoi(s);
+	}
+	catch (...)   // invalid_argument or out_of_range
+	{
+		return -1;
+	};
 
 	// Note: stoi(s) converts string s into its equivalent integer (for example, "55" is converted to 55)
 
-	return i; // this line should be changed with your implementation
+	 // this line should be changed with your implementation
 }
 
 //								Game  Functions									        //
@@ -128,6 +134,8 @@ ActionType Input::GetUserAction() const
 				case ITM_INPUT_DICE: return INPUT_DICE;
 				case ITM_NEW_GAME: return NEW_GAME;
 				case ITM_SWITCH_TO_DESIGN_MODE: return TO_DESIGN_MODE;	// just for now ==> This should be updated
+
+				default: return EMPTY;
 			}
 		}
 		// [2] User clicks on the grid area
@@ -156,8 +164,8 @@ CellPosition Input::GetCellClicked() const
 		{
 			///TODO: SetHCell and SetVCell of the object cellPost appropriately #DONE
 			//       using the coordinates x, y and the appropriate variables of the UI_Info Object (UI) 
-			cellPos.SetHCell(x);
-			cellPos.SetVCell(y);
+			cellPos.SetHCell(x / UI.CellWidth);
+			cellPos.SetVCell((y - UI.ToolBarHeight) / UI.CellHeight);
 
 
 		}

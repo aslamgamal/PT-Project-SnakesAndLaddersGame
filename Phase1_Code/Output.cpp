@@ -92,8 +92,9 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 	///TODO: implement the following function as described in Output.h file
 	
 	// Hint: use HCell of the passed cellPos and UI.CellWidth
+	return cellPos.HCell() * UI.CellWidth;
 
-	return 0; // this line should be changed with your implementation
+	// this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -101,10 +102,10 @@ int Output::GetCellStartX(const CellPosition & cellPos) const
 int Output::GetCellStartY(const CellPosition & cellPos) const
 {
 	///TODO: implement the following function as described in Output.h file
-
 	// Hint: use VCell of the passed cellPos, UI.CellHeight, and UI.ToolBarHeight
+	// this line should be changed with your implementation
+	return UI.ToolBarHeight + cellPos.VCell() * UI.CellHeight;
 
-	return 0; // this line should be changed with your implementation
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
@@ -120,11 +121,11 @@ void Output::DrawCardCode(const CellPosition & cellPos, string cardCode) const
 	int y = cellStartY + 0.15 * UI.CellHeight;
 
 	// Set pen and font before drawing the string on the window
-	pWind->SetPen(UI.CellNumColor);
+	pWind->SetPen(UI.CardCodeColor);
 	pWind->SetFont(UI.CardCodeFont, BOLD , BY_NAME, "Comic Sans MS");  
 	
 	///TODO: Draw the string of cardCode in the location (x,y) - one line of code
-	
+	pWind->DrawString(x, y, cardCode);
 
 
 }
@@ -188,9 +189,14 @@ void Output::CreateDesignModeToolBar() const
 	MenuItemImages[ITM_SWITCH_TO_PLAY_MODE] = "images\\Menu_SwitchToGame.jpg";
 
 	///TODO: Prepare images for each menu item and add it to the list
-
-
-
+	MenuItemImages[ITM_SELECT_CARD] = "images\\Select_Card.jpg";
+	MenuItemImages[ITM_COPY_CARD] = "images\\Copy_Card.jpg";
+	MenuItemImages[ITM_PASTE_CARD] = "images\\Paste_Card.jpg";
+	MenuItemImages[ITM_DELETE_CARD] = "images\\Delete_Card.jpg";
+	MenuItemImages[ITM_MOVE_CARD] = "images\\Move_Card.jpg";
+	MenuItemImages[ITM_SHUFFLE_CARD] = "images\\Shuffle_Card.jpg";
+	MenuItemImages[ITM_SAVE_GRID] = "images\\Save_Grid.jpg";
+	MenuItemImages[ITM_OPEN_GRID] = "images\\Open_Grid.jpg";
 	// Draw menu item one image at a time
 	for(int i=0; i < DESIGN_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i*UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
@@ -215,12 +221,12 @@ void Output::CreatePlayModeToolBar() const
 	// ** MAKE SURE THAT THE IMAGES ARE .JPG FILES **
 	string MenuItemImages[PLAY_ITM_COUNT];
 	MenuItemImages[ITM_ROLL_DICE] = "images\\Menu_Dice.jpg";
+	MenuItemImages[ITM_INPUT_DICE] = "images\\input_dice_value.jpg";
+	MenuItemImages[ITM_NEW_GAME] = "images\\new_game.jpg";
 	MenuItemImages[ITM_SWITCH_TO_DESIGN_MODE] = "images\\Menu_SwitchToGrid.jpg";
 
 	///TODO: Prepare images for each menu item and add it to the list
-
-
-
+	
 	// Draw menu item one image at a time
 	for(int i=0; i < PLAY_ITM_COUNT; i++)
 		pWind->DrawImage(MenuItemImages[i], i*UI.MenuItemWidth, 0, UI.MenuItemWidth, UI.ToolBarHeight);
@@ -244,7 +250,7 @@ void Output::PrintMessage(string msg) const	//Prints a message on status bar
 void Output::PrintPlayersInfo(string info)
 {
 	///TODO: Clear what was written on the toolbar
-
+	CreatePlayModeToolBar();
 	// Hint: call the output function that clears the play mode toolbar
 
 	// Set the pen and font before drawing the string on the window
@@ -254,7 +260,8 @@ void Output::PrintPlayersInfo(string info)
 	int w=0, h=0;
 
 	///TODO: Calculate the Width and Height of the string if drawn using the current font 
-	
+	pWind->GetStringSize(w, h, info);
+
 	// Hint: (Use GetStringSize() window function on variable: info) 
 	//        to set the "w" and "h" variables with its width and height
 	
@@ -263,6 +270,7 @@ void Output::PrintPlayersInfo(string info)
 	int x = UI.width - w - 20; // space 20 before the right-side of the window
 	                           // ( - w ) because x is the coordinate of the start point of the string (upper left)
 	int y = (UI.ToolBarHeight - h) / 2; // in the Middle of the toolbar height
+    pWind->DrawString(x, y, info);
 
 
 	///TODO: Draw the string "info" in the specified location (x, y)
@@ -290,7 +298,6 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 		pWind->SetPen(UI.GridLineColor, 1);
 	else
 		pWind->SetPen(UI.GridHighlightColor, 1);
-		
 
 	// 1.2. SetBrush() sets the cell background based on card existance and type
 
@@ -298,17 +305,17 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 		pWind->SetBrush(UI.CellColor_NoCard);
 
 	///TODO: in the next line, or || the other chess card codes: "QUN", etc.
-	else if (cardCode == "KNG") 
-		; ///TODO: set brush with UI.CellColor_HasChessCard
-
+	else if (cardCode == "KNG" || cardCode=="QUN" || cardCode=="ROK" || cardCode=="NYT")
+		///TODO: set brush with UI.CellColor_HasChessCard
+		pWind->SetBrush(UI.CellColor_HasChessCard);
 	else // means if a normal card
-		; ///TODO: set brush with UI.CellColor_HasNormCard
-
+		 ///TODO: set brush with UI.CellColor_HasNormCard
+		pWind->SetBrush(UI.CellColor_HasNormCard);
 
 	///TODO: Draw the Cell Rectangle using the appropriate coordinates
 	
 	// Hint: Calculate the coordinates using: cellStartX, cellStartY, UI.CellWidth, UI.CellHeight
-	
+	pWind->DrawRectangle(cellStartX, cellStartY,cellStartX + UI.CellWidth, cellStartY + UI.CellHeight);
 
 
 	// ----- 2- Draw the CELL number (the small number at the bottom right of the cell) -----
@@ -322,8 +329,9 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 	
 	// Hint: (Use GetIntegerSize() window function on variable: cellNum) 
 	//        to set the "w" and "h" variables with its width and height
+	pWind->GetIntegerSize(w, h, cellNum);
 
-
+	
 
 	// Calculate X & Y coordinate of the start point of writing the card number (upper left point of the cell num)
 	int x = cellStartX + (UI.CellWidth - w - 1);   // space 1 from the end of the cell width
@@ -332,7 +340,7 @@ void Output::DrawCell(const CellPosition & cellPos, string cardCode, bool highli
 												   // ( - w ) because y is for the start point of cell num (num's upper corner)
 	
 	///TODO: Draw the Integer cellNum in the x and y location
-
+	pWind->DrawInteger(x, y, cellNum);
 	
 
 	// ----- 3- Draw card code (if any) -----
@@ -349,12 +357,17 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	///TODO: Validate the playerNum, if not valid, return; out of the function
 
 	// Hint: use the MaxPlayerCount and check the correct range of playerNum
+	if (playerNum > MaxPlayerCount-1 || playerNum<0) {
+		return;
+	}
 
-
+	if (!cellPos.IsValidCell()){
+		return;
+	}
 	// Get the X & Y coordinates of the start point of the cell (its upper left corner)
 	int cellStartX = GetCellStartX(cellPos);
 	int cellStartY = GetCellStartY(cellPos);
-
+	
 	// Calculate the Radius of the Player's Circle
 	int radius = UI.CellWidth / 12; // proportional to cell width
 
@@ -371,7 +384,7 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	if (playerNum == 2 || playerNum == 3)
 		y += 2 * radius + 2; // because playerNum 2 and 3 are drawn in the second row of circles
 
-	// Calculate the Y coordinate of the center of the player's circle (based on playerNum)
+	// Calculate the X coordinate of the center of the player's circle (based on playerNum)
 	int x = cellStartX + radius + 10;  													
 	if (playerNum == 1 || playerNum == 3)
 		x += 2 * radius + 4; // because playerNum 1 and 3 are drawn in the second column of circles
@@ -381,6 +394,9 @@ void Output::DrawPlayer(const CellPosition & cellPos, int playerNum, color playe
 	//       and filled with: playerColor
 
 	// Hint: first set the pen and brush with playerColor before draw the circle (3 lines of code)
+	pWind->SetPen(playerColor, 1);
+	pWind->SetBrush(playerColor);
+	pWind->DrawCircle(x, y, radius);
 
 
 
