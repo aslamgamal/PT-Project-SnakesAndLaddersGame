@@ -43,7 +43,7 @@ void AddCardAction::Execute()
 	///TODO: Make the needed validations on the read inputs below
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
 	ReadActionParameters(); 
-	if (cardCode == " " || cardPosition.IsValidCell() == false)
+	if (cardCode == "" || cardPosition.IsValidCell() == false)
 		return;
 	// 2- If condition on the "cardCode" and create the appropriate card object type
 
@@ -69,6 +69,7 @@ void AddCardAction::Execute()
 		{
 			// Print an appropriate message
 			pGrid->PrintErrorMessage("Error: The card cannot be added to the cell! Click to continue ...");
+			delete pCard;
 		}
 		
 	}
