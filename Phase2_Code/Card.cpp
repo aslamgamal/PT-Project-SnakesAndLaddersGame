@@ -6,6 +6,15 @@ Card::Card(const CellPosition & pos) // sets the cell position of the Card
 	position = pos; // Sets Position
 	ID = 0;
 }
+CellPosition Card::GetPosition() const
+{
+	return position;
+}
+
+int Card::getID()
+{
+	return ID;
+}
 
 bool Card::setID(int id)
 {
@@ -14,18 +23,8 @@ bool Card::setID(int id)
 		ID = id;
 		return true;
 	}
-	return false;
-
-}
-
-int Card::GetID()
-{
-	return ID;
-}
-
-CellPosition Card::GetPosition() const
-{
-	return position;
+	else
+		return false;
 }
 
 void Card::SetCardCode(string ccode)
