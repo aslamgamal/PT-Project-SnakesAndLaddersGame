@@ -39,8 +39,9 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is needed
 {
 	// Get the cell position of pNewCard
+	if (pNewCard == NULL)
+		return false;
 	CellPosition pos = pNewCard->GetPosition();
-
 	if (pos.IsValidCell()) // Check if valid position
 	{
 		// Get the previous Card of the Cell
