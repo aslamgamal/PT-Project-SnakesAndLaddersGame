@@ -18,19 +18,18 @@ void AddCardAction::ReadActionParameters()
 
 
 	///TODO: Make the needed validations on the read inputs below
-
-
 	// 1- Get a Pointer to the Input / Output Interfaces
 	Input * pInput = pManager->GetGrid()->GetInput();
 	Output * pOutput = pManager->GetGrid()->GetOutput();
-	
 	// 2- Read the "cardCode" parameter and set its data member
 	pOutput->PrintMessage("Enter the card code: ");
 	cardCode = pInput->GetString(pOutput); // Sets the cardCode data member with the entered
 	
 	// 3- Read the "cardPosition" parameter (its cell position) and set its data member
 	pOutput->PrintMessage("Click on card cell: ");
-	cardPosition = pInput->GetCellClicked(); // Sets the cardPosition data member with the entered
+	cardPosition = pInput->GetCellClicked();	// Sets the cardPosition data member with the entered
+	if (cardPosition.IsValidCell() == false)
+		pManager->GetGrid()->PrintErrorMessage("This is not a valid cell");
 
 	// Note: Reading the [ card inputs ] of this card type
 	//       will be done in Execute() after dynamically allocating the card-type object
@@ -42,21 +41,16 @@ void AddCardAction::Execute()
 
 	
 	///TODO: Make the needed validations on the read inputs below
-
-
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
 	ReadActionParameters(); 
-	
+	if (cardCode == " " || cardPosition.IsValidCell() == false)
+		return;
 	// 2- If condition on the "cardCode" and create the appropriate card object type
 
 	Card * pCard = NULL; // will point to the card object type
 	if (cardCode == "LDR")
 		pCard = new Card_LDR(cardPosition);
-
 	///TODO: Add the remaining else-if-condition cases of other card types
-
-
-
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
 	if (pCard)
 	{
