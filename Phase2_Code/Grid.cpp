@@ -30,7 +30,7 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize endGame with false
 	endGame = false;
-	// initialize counter to 0
+	// initialize next card ID to 0
 	nextcardID = 0;
 }
 

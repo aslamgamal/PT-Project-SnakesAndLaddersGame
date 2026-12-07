@@ -11,14 +11,14 @@ CellPosition Card::GetPosition() const
 	return position;
 }
 
-int Card::getID()
+int Card::getID() const
 {
 	return ID;
 }
 
 bool Card::setID(int id)
 {
-	if (id > 0)
+	if (id >= 0)
 	{
 		ID = id;
 		return true;

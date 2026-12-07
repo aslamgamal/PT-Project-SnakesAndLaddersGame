@@ -13,13 +13,12 @@ class Card
 protected:
 	CellPosition position; // The current cell position of the card
 	int ID;  //omar made it
-	int nextID;  //omar made it
 	string cardCode; // A string representing the card code
 
 public:
 	Card(const CellPosition & pos);   // A Constructor for card that takes the cell position of it
 	CellPosition GetPosition() const; // The getter of position
-	int getID();
+	int getID() const;
 	bool setID(int id);
 	void SetCardCode(string ccode);   // The setter of card number
 
