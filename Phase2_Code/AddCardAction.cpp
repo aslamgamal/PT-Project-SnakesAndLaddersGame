@@ -60,7 +60,7 @@ void AddCardAction::Execute()
 		// B- Make the "pCard" reads its own card inputs: ReadCardInputs(), 
 		//    It is virtual and depends on the card type
 		pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
-
+		pCard->setID(pGrid->getnextcardID());
 		// C- Add the card object to its Cell
 		bool added = pGrid->AddCardToCell(pCard);
 

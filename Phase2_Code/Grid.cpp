@@ -30,9 +30,24 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize endGame with false
 	endGame = false;
+	// initialize counter to 0
+	nextcardID = 0;
 }
 
-
+int Grid::getnextcardID()
+{
+	return nextcardID++;
+}
+bool Grid::setnextcardID(int nextID) // omar made it
+{
+	if (nextID < 0 || nextID == nextcardID)
+	{
+		return false;
+	}
+	nextcardID = nextID;
+	return true;
+	
+}
 // ========= Adding or Removing Cards to Cells =========
 
 

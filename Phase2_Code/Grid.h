@@ -16,7 +16,7 @@ class Grid
 {
 	Output * pOutput;   // A pointer to the Output object
 	Input * pInput;     // A pointer to the Input object
-
+	int nextcardID; //omar made it
 	Cell * cellList[NumVerticalCells][NumHorizontalCells];  // An array of "Pointers" to All Cells of the Grid Cells
 															// We make it array of pointers not objects because
 															// there are NO default constructor for class Cell
@@ -33,7 +33,8 @@ public:
 
 	Grid(Input * pInput, Output * pOutput);	  // Gives the Grid a Pointer to the Output Object and the Input Object
 										      // and makes any needed initializations
-
+	int getnextcardID(); //omar made it
+	bool setnextcardID(int nextID); //omar made it
 	// ========= Adding or Removing Cards to Cells =========
 
 	bool AddCardToCell(Card * pNewCard);		 // Adds a Card to the Cell of its "position" data member
