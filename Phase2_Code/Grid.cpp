@@ -32,6 +32,8 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 	endGame = false;
 	// initialize next card ID to 0
 	nextcardID = 0;
+	// omar made this, set selected card to null
+	selectedcard = NULL;
 }
 
 int Grid::getnextcardID()
@@ -193,6 +195,34 @@ void Grid::PrintErrorMessage(string msg)
 	pOutput->ClearStatusBar();
 }
 
+
+bool Grid::selectcard(CellPosition& p)
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			if (cellList[i][j]->GetCard() == NULL)
+				return false;
+		}
+	}
+	if (p.IsValidCell() == false)
+	{
+		return false;
+	}
+	if (p.IsValidCell() == true)
+	{
+		for (int i = NumVerticalCells - 1; i >= 0; i--)
+		{
+			for (int j = 0; j < NumHorizontalCells; j++)
+			{
+				if(cellList[i][j]->GetCellPosition() == p.GetCellNum()
+			}
+		}
+		return true;
+	}
+
+}
 
 Grid::~Grid()
 {
