@@ -8,12 +8,14 @@ Cell::Cell(const CellPosition & pos) : position(pos)
 {
 	// initializes the data members (position & pCard)
 	pCard = NULL;
+	highlighted = false;
 }
 
 Cell::Cell(int v, int h) : position(v, h)
 {
 	// initializes the data members (position & pCard)
 	pCard = NULL;
+	highlighted = false;
 }
 
 
@@ -51,4 +53,10 @@ void Cell::Draw(Output* pOutput) const
 	else // If Card pointer is NULL (no card)
 		pOutput->DrawCell(position, "", highlighted); // draw empty cell (no card -1)
 }
+//omar made it 
+void Cell::highlight(bool h)
+{
+	highlighted = h;
+}
+
 
