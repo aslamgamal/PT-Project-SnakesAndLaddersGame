@@ -28,7 +28,7 @@ void AddCardAction::ReadActionParameters()
 	// 3- Read the "cardPosition" parameter (its cell position) and set its data member
 	pOutput->PrintMessage("Click on card cell: ");
 	cardPosition = pInput->GetCellClicked();	// Sets the cardPosition data member with the entered
-	if (cardPosition.IsValidCell() == false)
+	if (!cardPosition.IsValidCell())
 		pManager->GetGrid()->PrintErrorMessage("This is not a valid cell");
 
 	// Note: Reading the [ card inputs ] of this card type
@@ -43,7 +43,7 @@ void AddCardAction::Execute()
 	///TODO: Make the needed validations on the read inputs below
 	// 1- The first line of any Action Execution is to read its parameter first to set data members
 	ReadActionParameters(); 
-	if (cardCode == "" || cardPosition.IsValidCell() == false)
+	if (cardCode == "")
 		return;
 	// 2- If condition on the "cardCode" and create the appropriate card object type
 
@@ -52,10 +52,15 @@ void AddCardAction::Execute()
 		pCard = new Card_LDR(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
+	Grid* pGrid = pManager->GetGrid(); // new pos of pGrid
+	if (!pCard)
+	{
+		pGrid->PrintErrorMessage("Error: No Card Type Choosen.");
+	}
 	if (pCard)
 	{
 		// A- We get a pointer to the Game from the ApplicationManager
-		Grid* pGrid = pManager->GetGrid();
+		//changed creation of pGrid from here to above the if
 
 		// B- Make the "pCard" reads its own card inputs: ReadCardInputs(), 
 		//    It is virtual and depends on the card type

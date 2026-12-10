@@ -62,7 +62,8 @@ public:
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 
 	// ========= Other Getters =========
-	
+	void SetSelectedCard(Card* c);
+	Card* GetSelectedCard();
 	Player * GetCurrentPlayer() const;	// Gets a Pointer to the Current Player	                                    
 
 	// ========= User Interface Functions =========
@@ -75,6 +76,8 @@ public:
 
 	void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
 									    // We added this function once here because it is used many times by other classes
+
+	bool selectcard(CellPosition& p);
 
 	~Grid(); // A destructor for any needed deallcations
 };

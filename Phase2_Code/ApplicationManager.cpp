@@ -3,6 +3,7 @@
 #include "Grid.h"
 #include "AddCardAction.h"
 #include "RollDiceAction.h"
+#include "SelectCardAction.h"
 
 ///TODO: Add #include for all action types
 
@@ -59,6 +60,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	case ADD_CARD:
 		// create an object of AddCardAction here
 		pAct = new AddCardAction(this);
+		break;
+	case SELECT_CARD:
+		pAct = new SelectCardAction(this);
 		break;
 
 	case EXIT:

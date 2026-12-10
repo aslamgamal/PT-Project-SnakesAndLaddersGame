@@ -15,8 +15,7 @@ class Cell
 
 	Card * pCard;       // a pointer to the Card existing in the Cell (if any)
 	                    // if no Card in this Cell, pCard should be NULL
-	bool highlighted;   // whether the cell is highlighted or not
-	bool highlighted;
+	bool highlighted;   // whether the cell is highlighted or not, omar made it
 public:
 
 	Cell(const CellPosition & pos); // A constructor initializes the cell position with the passed CellPosition

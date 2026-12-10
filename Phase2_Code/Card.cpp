@@ -18,7 +18,7 @@ int Card::getID() const
 
 bool Card::setID(int id)
 {
-	if (id >= 0)
+	if (id > 0)
 	{
 		ID = id;
 		return true;

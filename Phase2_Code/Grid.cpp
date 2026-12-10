@@ -30,7 +30,7 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize endGame with false
 	endGame = false;
-	// initialize next card ID to 0
+	// initialize next card ID to 0, omar made this
 	nextcardID = 0;
 	// omar made this, set selected card to null
 	selectedcard = NULL;
@@ -140,6 +140,16 @@ void Grid::AdvanceCurrentPlayer()
 // ========= Other Getters =========
 
 
+void Grid::SetSelectedCard(Card* c)
+{
+	selectedcard = c;
+}
+
+Card* Grid::GetSelectedCard()
+{
+	return selectedcard;
+}
+
 Player * Grid::GetCurrentPlayer() const
 {
 	return playerList[currPlayerNumber];
@@ -204,11 +214,16 @@ bool Grid::selectcard(CellPosition& p)
 	}
 	Cell* pCell = cellList[p.VCell()][p.HCell()];
 	Card* pCard = pCell->GetCard();
-	
-	
-	
+	if (!pCard)
+		return false;
+	if (selectedcard != NULL)
+	{
+		CellPosition oldP =  selectedcard->GetPosition();
+		cellList[oldP.VCell()][oldP.HCell()]->highlight(false);
+	}
+	selectedcard = pCard;
+	pCell->highlight(true);
 	return true;
-
 }
 
 Grid::~Grid()
