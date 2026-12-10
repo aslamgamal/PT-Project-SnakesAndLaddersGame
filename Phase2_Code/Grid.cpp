@@ -198,16 +198,15 @@ void Grid::PrintErrorMessage(string msg)
 
 bool Grid::selectcard(CellPosition& p)
 {
-	Cell* pCell = cellList[p.VCell()][p.HCell()];
-	Card* pCard = pCell->GetCard();
-	if (!p.IsValidCell() || pCard == NULL)
+	if (!p.IsValidCell())
 	{
 		return false;
 	}
-	if (selectedcard != NULL)
-	{
-		
-	}
+	Cell* pCell = cellList[p.VCell()][p.HCell()];
+	Card* pCard = pCell->GetCard();
+	
+	
+	
 	return true;
 
 }
