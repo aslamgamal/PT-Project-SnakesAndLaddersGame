@@ -34,7 +34,7 @@ public:
 	// ======= Drawing Functions ======= 
 
 	void Draw(Output* pOutput) const;	// Draws the Cell either has Card or No Card 
-	// Omar made it
-	void highlight(bool h);
+	
+	void highlight(bool h);// Omar made it
 };
 
