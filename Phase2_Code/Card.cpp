@@ -4,11 +4,27 @@
 Card::Card(const CellPosition & pos) // sets the cell position of the Card
 {
 	position = pos; // Sets Position
+	ID = 0;
 }
-
 CellPosition Card::GetPosition() const
 {
 	return position;
+}
+
+int Card::getID() const
+{
+	return ID;
+}
+
+bool Card::setID(int id)
+{
+	if (id > 0)
+	{
+		ID = id;
+		return true;
+	}
+	else
+		return false;
 }
 
 void Card::SetCardCode(string ccode)
@@ -35,8 +51,6 @@ void Card::ReadCardInputs(Grid * pGrid)
 	// we should not make it pure virtual because some Cards doesn't have parameters
 	// and if we make it pure virtual, that will make those Cards abstract classes
 }
-
-
 Card::~Card()
 {
 }

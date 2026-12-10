@@ -181,6 +181,8 @@
     <ClCompile Include="ChessCard.cpp">
       <Filter>GameObjects\Cards</Filter>
     </ClCompile>
+    <ClCompile Include="SelectCardAction.cpp" />
+    <ClCompile Include="CopyCardAction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -289,6 +291,8 @@
     <ClInclude Include="ChessCard.h">
       <Filter>GameObjects\Cards</Filter>
     </ClInclude>
+    <ClInclude Include="SelectCardAction.h" />
+    <ClInclude Include="CopyCardAction.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

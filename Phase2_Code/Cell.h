@@ -15,14 +15,12 @@ class Cell
 
 	Card * pCard;       // a pointer to the Card existing in the Cell (if any)
 	                    // if no Card in this Cell, pCard should be NULL
-	bool highlighted;   // whether the cell is highlighted or not
-
+	bool highlighted;   // whether the cell is highlighted or not, omar made it
 public:
 
 	Cell(const CellPosition & pos); // A constructor initializes the cell position with the passed CellPosition
 
 	Cell(int v, int h);		        // A constructor initializes the cell position with the passed vCell and hCell
-
 	// ======= Setters and Getters Functions ======= 
 
 	CellPosition GetCellPosition() const;   // A getter for the "position" data member
@@ -35,6 +33,7 @@ public:
 	// ======= Drawing Functions ======= 
 
 	void Draw(Output* pOutput) const;	// Draws the Cell either has Card or No Card 
-
+	
+	void highlight(bool h);// Omar made it
 };
 

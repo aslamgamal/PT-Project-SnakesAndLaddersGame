@@ -30,17 +30,35 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize endGame with false
 	endGame = false;
+	// initialize next card ID to 0, omar made this
+	nextcardID = 0;
+	// omar made this, set selected card to null
+	selectedcard = NULL;
 }
 
-
+int Grid::getnextcardID()
+{
+	return nextcardID++;
+}
+bool Grid::setnextcardID(int nextID) // omar made it
+{
+	if (nextID < 0 || nextID == nextcardID)
+	{
+		return false;
+	}
+	nextcardID = nextID;
+	return true;
+	
+}
 // ========= Adding or Removing Cards to Cells =========
 
 
 bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is needed
 {
 	// Get the cell position of pNewCard
+	if (pNewCard == NULL)
+		return false;
 	CellPosition pos = pNewCard->GetPosition();
-
 	if (pos.IsValidCell()) // Check if valid position
 	{
 		// Get the previous Card of the Cell
@@ -96,6 +114,7 @@ Output * Grid::GetOutput() const
 void Grid::SetClipboard(Card * pCard) // to be used in copy/cut
 {
 	// you may update slightly in implementation if you want (but without breaking responsibilities)
+	delete clipboard;
 	clipboard = pCard;
 }
 
@@ -121,6 +140,16 @@ void Grid::AdvanceCurrentPlayer()
 
 // ========= Other Getters =========
 
+
+void Grid::SetSelectedCard(Card* c)
+{
+	selectedcard = c;
+}
+
+Card* Grid::GetSelectedCard()
+{
+	return selectedcard;
+}
 
 Player * Grid::GetCurrentPlayer() const
 {
@@ -178,6 +207,26 @@ void Grid::PrintErrorMessage(string msg)
 }
 
 
+bool Grid::selectcard(CellPosition& p)
+{
+	if (!p.IsValidCell())
+	{
+		return false;
+	}
+	Cell* pCell = cellList[p.VCell()][p.HCell()];
+	Card* pCard = pCell->GetCard();
+	if (!pCard)
+		return false;
+	if (selectedcard != NULL)
+	{
+		CellPosition oldP =  selectedcard->GetPosition();
+		cellList[oldP.VCell()][oldP.HCell()]->highlight(false);
+	}
+	selectedcard = pCard;
+	pCell->highlight(true);
+	return true;
+}
+
 Grid::~Grid()
 {
 	delete pInput;
@@ -197,4 +246,5 @@ Grid::~Grid()
 	{
 		delete playerList[i];
 	}
+	delete clipboard;
 }

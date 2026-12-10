@@ -16,24 +16,24 @@ class Grid
 {
 	Output * pOutput;   // A pointer to the Output object
 	Input * pInput;     // A pointer to the Input object
-
+	int nextcardID; //omar made it
 	Cell * cellList[NumVerticalCells][NumHorizontalCells];  // An array of "Pointers" to All Cells of the Grid Cells
 															// We make it array of pointers not objects because
 															// there are NO default constructor for class Cell
-
 	Player* playerList[MaxPlayerCount]; // An array of "Pointers" to the Players of the Game (MaxPlayerCount Players)
 	int currPlayerNumber;   // The player number that has the turn to play 
 							// currPlayerNumber is: from 0 to MaxPlayerCount - 1
 
 	Card * clipboard;	   // This is used in general in copy/cut/paste card (should be set in copy/cut and got in paste)
-
+	Card * selectedcard;// omar made it
 	bool endGame;	       // A boolean indicating if the Game is ended or not (a player reaches the end cell of the grid or not)
 
 public:
 
 	Grid(Input * pInput, Output * pOutput);	  // Gives the Grid a Pointer to the Output Object and the Input Object
 										      // and makes any needed initializations
-
+	int getnextcardID(); //omar made it
+	bool setnextcardID(int nextID); //omar made it
 	// ========= Adding or Removing Cards to Cells =========
 
 	bool AddCardToCell(Card * pNewCard);		 // Adds a Card to the Cell of its "position" data member
@@ -62,7 +62,8 @@ public:
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 
 	// ========= Other Getters =========
-	
+	void SetSelectedCard(Card* c);
+	Card* GetSelectedCard();
 	Player * GetCurrentPlayer() const;	// Gets a Pointer to the Current Player	                                    
 
 	// ========= User Interface Functions =========
@@ -75,6 +76,8 @@ public:
 
 	void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
 									    // We added this function once here because it is used many times by other classes
+
+	bool selectcard(CellPosition& p);
 
 	~Grid(); // A destructor for any needed deallcations
 };
