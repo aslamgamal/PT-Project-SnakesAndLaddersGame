@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": ".\\Debug\\CopyCardAction.obj",
+            "outputs": [
+                ".\\Debug\\CopyCardAction.cpp.obj.dt.module.json",
+                ".\\Debug\\CopyCardAction.cpp.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

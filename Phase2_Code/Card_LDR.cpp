@@ -5,6 +5,11 @@ Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell p
 	cardCode = "LDR"; // set the inherited cardCode data member
 }
 
+Card* Card_LDR::copy() const //omar made it
+{
+	return new Card_LDR(*this);
+}
+
 Card_LDR::~Card_LDR(void)
 {
 }

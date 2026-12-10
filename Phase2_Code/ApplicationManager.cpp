@@ -64,7 +64,6 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 	case SELECT_CARD:
 		pAct = new SelectCardAction(this);
 		break;
-
 	case EXIT:
 		break;
 

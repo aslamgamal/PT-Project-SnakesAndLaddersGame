@@ -1,1 +1,16 @@
-﻿  PT-Project.vcxproj -> C:\Users\omark\OneDrive\Desktop\PT-Project-SnakesAndLaddersGame\Phase2_Code\Debug\PT Project.exe
+﻿cl : command line  warning D9035: option 'Gm' has been deprecated and will be removed in a future release
+  SelectCardAction.cpp
+  Grid.cpp
+  CopyCardAction.cpp
+  Card_LDR.cpp
+  Card.cpp
+  ApplicationManager.cpp
+  Generating Code...
+  Skipping... (no relevant changes detected)
+  Player.cpp
+  NormalCard.cpp
+  ChessCard.cpp
+  Cell.cpp
+  AddCardAction.cpp
+Action.obj : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/SAFESEH' specification
+  PT-Project.vcxproj -> C:\Users\omark\OneDrive\Desktop\PT-Project-SnakesAndLaddersGame\Phase2_Code\Debug\PT Project.exe
