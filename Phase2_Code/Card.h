@@ -21,7 +21,7 @@ public:
 	int getID() const;
 	bool setID(int id);
 	void SetCardCode(string ccode);   // The setter of card number
-
+    virtual Card* copy() const = 0;					// omar made this 
 	string GetCardCode();             // The getter of card number
 
 	void Draw(Output* pOutput, bool highlighted) const;  // Draws a cell containing the "cardCode" in cell "position" with the correct color
@@ -48,7 +48,7 @@ public:
 	//virtual void Load(ifstream &Infile) = 0;	// Loads and Reads the GameObject parameters from the file
 
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
-
+	void setPosition(CellPosition& position);
 	virtual ~Card(); // A Virtual Destructor
 };
 

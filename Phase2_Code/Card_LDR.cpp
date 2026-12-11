@@ -5,6 +5,11 @@ Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell p
 	cardCode = "LDR"; // set the inherited cardCode data member
 }
 
+Card* Card_LDR::copy() const
+{
+	return  new Card_LDR(*this);
+}
+
 Card_LDR::~Card_LDR(void)
 {
 }
@@ -15,7 +20,6 @@ void Card_LDR::SetRows(int rows)
 
 	this->rows = rows;
 }
-
 void Card_LDR::ReadCardInputs(Grid * pGrid)
 {
 

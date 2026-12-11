@@ -33,7 +33,6 @@ void Card::SetCardCode(string ccode)
 
 	cardCode = ccode; 
 }
-
 string Card::GetCardCode()
 {
 	return cardCode;
@@ -52,6 +51,11 @@ void Card::ReadCardInputs(Grid * pGrid)
 	// and if we make it pure virtual, that will make those Cards abstract classes
 }
 
+
+void Card::setPosition(CellPosition& pos)
+{
+	position = pos;
+}
 
 Card::~Card()
 {

@@ -25,7 +25,7 @@ class Grid
 							// currPlayerNumber is: from 0 to MaxPlayerCount - 1
 
 	Card * clipboard;	   // This is used in general in copy/cut/paste card (should be set in copy/cut and got in paste)
-	Card * selectedcard;// omar made it
+	Card * selectedcard;   // omar made it
 	bool endGame;	       // A boolean indicating if the Game is ended or not (a player reaches the end cell of the grid or not)
 
 public:

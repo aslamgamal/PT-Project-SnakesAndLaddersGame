@@ -1,0 +1,49 @@
+#include "PasteCardAction.h"
+#include "Input.h"
+#include "Output.h"
+#include "Grid.h"
+#include "Card.h"
+PasteCardAction::PasteCardAction(ApplicationManager* pApp): Action(pApp) // entire class created by omar 
+{
+}
+
+void PasteCardAction::ReadActionParameters()
+{
+	Input* pInput = pManager->GetGrid()->GetInput();
+	Output* pOutput = pManager->GetGrid()->GetOutput();
+	pOutput->PrintMessage("Click on the position you would like to paste the card in:  ");
+	pastePosition = pInput->GetCellClicked();
+	pOutput->ClearStatusBar();
+}
+
+void PasteCardAction::Execute()
+{
+	ReadActionParameters();
+	Grid* pGrid = pManager->GetGrid();
+	Card* pCard = pGrid->GetClipboard();
+	if (pCard == NULL)
+	{
+		pGrid->PrintErrorMessage("Error: There is no Card to Paste.");
+		return;
+
+	}
+	if (!pastePosition.IsValidCell())
+	{
+		pGrid->PrintErrorMessage("Error: The position clicked is invalid.");
+		return;
+	}
+	Card* pCopiedCard = pCard->copy();
+	pCopiedCard->setID(pGrid->getnextcardID());
+	pCopiedCard->setPosition(pastePosition);
+	bool added = pGrid->AddCardToCell(pCopiedCard);
+	if (!added)
+	{
+		pGrid->PrintErrorMessage("Card cannot be pasted.");
+		delete pCopiedCard;
+	}
+}
+
+PasteCardAction::~PasteCardAction()
+{
+}
+

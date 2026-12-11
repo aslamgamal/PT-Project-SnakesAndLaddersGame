@@ -24,7 +24,7 @@ void SelectCardAction::Execute()
 	Grid* pGrid = pManager->GetGrid();
 	if (!pGrid->selectcard(cardPosition))
 	{
-		pGrid->PrintErrorMessage("Error: This is not a valid card");
+		pGrid->PrintErrorMessage("Error: This is not a valid cell");
 	}
 	pGrid->selectcard(cardPosition);
 
