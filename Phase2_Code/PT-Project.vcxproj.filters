@@ -183,6 +183,7 @@
     </ClCompile>
     <ClCompile Include="SelectCardAction.cpp" />
     <ClCompile Include="CopyCardAction.cpp" />
+    <ClCompile Include="MoveCardAction.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -293,6 +294,7 @@
     </ClInclude>
     <ClInclude Include="SelectCardAction.h" />
     <ClInclude Include="CopyCardAction.h" />
+    <ClInclude Include="MoveCardAction.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="ClassDiagram.cd" />

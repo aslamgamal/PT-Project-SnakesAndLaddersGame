@@ -79,9 +79,16 @@ void Grid::RemoveCardFromCell(const CellPosition & pos)
 	if (pos.IsValidCell()) // Check if valid position
 	{
 		// Note: you can deallocate the object here before setting the pointer to null if it is needed
-
+		Cell* checkingcell = cellList[pos.VCell()][pos.HCell()];
+		Card* temp = checkingcell->GetCard();
+		if (temp == selectedcard)
+		{
+			selectedcard = NULL;
+			checkingcell->highlight(false);
+		}
 		cellList[pos.VCell()][pos.HCell()]->SetCard(NULL);
 	}
+
 }
 
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
