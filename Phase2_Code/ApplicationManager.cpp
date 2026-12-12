@@ -5,6 +5,7 @@
 #include "RollDiceAction.h"
 #include "SelectCardAction.h"
 #include "MoveCardAction.h"
+#include "ShuffleCardAction.h"
 
 ///TODO: Add #include for all action types
 
@@ -67,6 +68,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 	case MOVE_CARD:
 		pAct = new MoveCardAction(this);
+		break;
+	case SHUFFLE_CARD:
+		pAct = new ShuffleCardAction(this);
 		break;
 	case EXIT:
 		break;
