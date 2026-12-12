@@ -13,6 +13,7 @@ Card_LDR::~Card_LDR(void)
 void Card_LDR::SetRows(int rows)
 {
 	///TOODO: Make any needed validations (if any)
+
 	if (rows > 0)  // The number of rows must be positive
 		this->rows = rows;
 }
@@ -59,6 +60,12 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	CellPosition pos = pPlayer->GetCell()->GetCellPosition();
 
 	///TODO: Complete the function as described in part 2
+int newV = pos.VCell() - rows;
+if (newV < 0)
+	newV = 0;
+
+CellPosition newPos(newV, pos.HCell());
+pGrid->UpdatePlayerCell(pPlayer, newPos);
 
 	int newV = pos.VCell() - rows;
 	if (newV < 0)
@@ -67,7 +74,19 @@ void Card_LDR::Apply(Grid* pGrid, Player* pPlayer)
 	CellPosition newPos(newV, pos.HCell());
 	pGrid->UpdatePlayerCell(pPlayer, newPos);
 
+}
 
+//Additional parts
+
+void Card_LDR::Save(ofstream& OutFile)
+{
+	SaveCommon(OutFile);
+	OutFile << " " << rows << endl;
+}
+
+void Card_LDR::Load(ifstream& InFile)
+{
+	InFile >> rows;
 }
 
 //Additional parts
