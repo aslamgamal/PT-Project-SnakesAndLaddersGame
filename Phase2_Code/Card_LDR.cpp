@@ -88,16 +88,3 @@ void Card_LDR::Load(ifstream& InFile)
 {
 	InFile >> rows;
 }
-
-//Additional parts
-
-void Card_LDR::Save(ofstream& OutFile)
-{
-	SaveCommon(OutFile);
-	OutFile << " " << rows << endl;
-}
-
-void Card_LDR::Load(ifstream& InFile)
-{
-	InFile >> rows;
-}
