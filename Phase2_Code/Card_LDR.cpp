@@ -3,11 +3,7 @@
 Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell position of the card
 {
 	cardCode = "LDR"; // set the inherited cardCode data member
-}
-
-Card* Card_LDR::copy() const //omar made it
-{
-	return new Card_LDR(*this);
+	rows = 1;
 }
 
 Card_LDR::~Card_LDR(void)
@@ -71,8 +67,26 @@ if (newV < 0)
 CellPosition newPos(newV, pos.HCell());
 pGrid->UpdatePlayerCell(pPlayer, newPos);
 
+	int newV = pos.VCell() - rows;
+	if (newV < 0)
+		newV = 0;
 
+	CellPosition newPos(newV, pos.HCell());
+	pGrid->UpdatePlayerCell(pPlayer, newPos);
 
+}
+
+//Additional parts
+
+void Card_LDR::Save(ofstream& OutFile)
+{
+	SaveCommon(OutFile);
+	OutFile << " " << rows << endl;
+}
+
+void Card_LDR::Load(ifstream& InFile)
+{
+	InFile >> rows;
 }
 
 //Additional parts
