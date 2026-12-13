@@ -3,11 +3,9 @@
 #include "Output.h"
 #include "Grid.h"
 #include "Card.h"
-CopyCardAction::CopyCardAction(ApplicationManager* pApp):Action(pApp) //entire class created by omar
-CopyCardAction::CopyCardAction(ApplicationManager* pApp):Action(pApp)
+CopyCardAction::CopyCardAction(ApplicationManager* pApp) :Action(pApp)//entire class created by omar{
 {
 }
-
 void CopyCardAction::ReadActionParameters()
 {
 
