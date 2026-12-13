@@ -2,7 +2,7 @@
 
 #include "UI_Info.h"
 #include "DEFS.h"
-
+#include <fstream>
 #include "Input.h"
 #include "Output.h"
 #include "CellPosition.h"
@@ -79,7 +79,8 @@ public:
 
 	bool selectcard(CellPosition& p);
 	void switchcells(CellPosition pos1, CellPosition pos2); //omar made it
-	void clear();
+	void clear(); //omar made it 
+	void saveall(ofstream& fout);
 	~Grid(); // A destructor for any needed deallcations
 };
 

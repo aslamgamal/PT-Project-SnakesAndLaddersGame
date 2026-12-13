@@ -269,6 +269,19 @@ void Grid::clear()
 	selectedcard = NULL;
 }
 
+void Grid::saveall(ofstream& fout)
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			 Card* check = cellList[i][j]->GetCard();
+			 if (!check)
+				 check->save(fout);
+		}
+	}
+}
+
 Grid::~Grid()
 {
 	delete pInput;
