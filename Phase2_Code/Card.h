@@ -46,10 +46,10 @@ public:
 	//virtual void Load(ifstream &Infile) = 0;	// Loads and Reads the GameObject parameters from the file
 
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
-	void setPosition(CellPosition& position);
 	virtual Card* copy() const = 0;     //omar made it
 	bool SetPosition(CellPosition& pos); //Omar made it
 	virtual void save(ofstream& fout);
+	virtual void load(istream& fin);
 	virtual ~Card(); // A Virtual Destructor
 };
 

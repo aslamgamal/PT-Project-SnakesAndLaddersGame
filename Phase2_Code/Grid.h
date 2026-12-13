@@ -82,6 +82,7 @@ public:
 	void clear(); //omar made it 
 	int countcells(); //omar made it 
 	void saveall(ofstream& fout);
+	void removeall();
 	~Grid(); // A destructor for any needed deallcations
 };
 

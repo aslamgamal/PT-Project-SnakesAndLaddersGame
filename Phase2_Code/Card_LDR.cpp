@@ -10,7 +10,10 @@ void Card_LDR::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " "<<rows<<endl;
 }
-
+void Card_LDR::load(istream& fin)
+{
+	fin>>rows;
+}
 Card* Card_LDR::copy() const
 {
 	return  new Card_LDR(*this);

@@ -298,6 +298,28 @@ void Grid::saveall(ofstream& fout)
 	}
 }
 
+void Grid::removeall()
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+
+			Card* removedcard = cellList[i][j]->GetCard();
+			if (removedcard != NULL)
+			{
+				if (selectedcard != NULL)
+				{
+					CellPosition pos = selectedcard->GetPosition();
+					cellList[pos.VCell()][pos.HCell()]->highlight(false);
+					selectedcard = NULL;
+				}
+				CellPosition removedpos = removedcard->GetPosition();
+				RemoveCardFromCell(removedpos);
+			}
+		}
+	}
+}
 Grid::~Grid()
 {
 	delete pInput;

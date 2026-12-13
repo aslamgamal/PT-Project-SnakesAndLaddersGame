@@ -64,6 +64,11 @@ bool Card::SetPosition(CellPosition& pos)
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
 }
 
+ void Card::load(istream& fin)
+ {
+	
+ }
+
 Card::~Card()
 {
 }

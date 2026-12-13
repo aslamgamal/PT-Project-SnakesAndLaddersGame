@@ -9,6 +9,7 @@
 #include "MoveCardAction.h"
 #include "ShuffleCardAction.h"
 #include "SaveGridAction.h"
+#include "OpenGridAction.h"
 
 
 ///TODO: Add #include for all action types
@@ -84,6 +85,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 	case SAVE_GRID:
 		pAct = new SaveGridAction(this);
+		break;
+	case OPEN_GRID:
+		pAct = new OpenGridAction(this);
 		break;
 	case EXIT:
 		break;
