@@ -6,6 +6,11 @@ Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell p
 	rows = 1;
 }
 
+Card* Card_LDR::copy() const
+{
+	return  new Card_LDR(*this);
+}
+
 Card_LDR::~Card_LDR(void)
 {
 }
@@ -17,7 +22,6 @@ void Card_LDR::SetRows(int rows)
 	if (rows > 0)  // The number of rows must be positive
 		this->rows = rows;
 }
-
 void Card_LDR::ReadCardInputs(Grid * pGrid)
 {
 
