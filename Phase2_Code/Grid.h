@@ -78,7 +78,8 @@ public:
 									    // We added this function once here because it is used many times by other classes
 
 	bool selectcard(CellPosition& p);
-
+	void switchcells(CellPosition pos1, CellPosition pos2); //omar made it
+	void clear();
 	~Grid(); // A destructor for any needed deallcations
 };
 

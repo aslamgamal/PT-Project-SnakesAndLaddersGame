@@ -13,8 +13,6 @@ void SelectCardAction::ReadActionParameters()
 	pOutput->PrintMessage("Click on the card you would like to select:  ");
 	cardPosition = pInput->GetCellClicked();
 	pOutput->ClearStatusBar();
-	
-
 
 }
 

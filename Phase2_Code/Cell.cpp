@@ -29,7 +29,7 @@ CellPosition Cell::GetCellPosition() const
 
 bool Cell::SetCard(Card * pGObj)
 {
-	if (pCard != NULL) // already contains one
+	if (pGObj!= NULL && pCard != NULL) // already contains one, *omar changed it 
 		return false; // do NOT add it and return false
 
 	pCard = pGObj;

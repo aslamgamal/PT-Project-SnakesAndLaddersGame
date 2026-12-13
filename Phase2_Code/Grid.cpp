@@ -79,9 +79,16 @@ void Grid::RemoveCardFromCell(const CellPosition & pos)
 	if (pos.IsValidCell()) // Check if valid position
 	{
 		// Note: you can deallocate the object here before setting the pointer to null if it is needed
-
+		Cell* checkingcell = cellList[pos.VCell()][pos.HCell()];
+		Card* temp = checkingcell->GetCard();
+		if (temp == selectedcard)
+		{
+			selectedcard = NULL;
+			checkingcell->highlight(false);
+		}
 		cellList[pos.VCell()][pos.HCell()]->SetCard(NULL);
 	}
+
 }
 
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
@@ -225,6 +232,41 @@ bool Grid::selectcard(CellPosition& p)
 	selectedcard = pCard;
 	pCell->highlight(true);
 	return true;
+}
+
+void Grid::switchcells(CellPosition pos1, CellPosition pos2)
+{
+	if (!pos1.IsValidCell() || !pos2.IsValidCell())
+	{
+		PrintErrorMessage("Error: This is not a valid cell");
+		return;
+	}
+	Card* pCard1 = cellList[pos1.VCell()][pos1.HCell()]->GetCard();
+	Card* pCard2 = cellList[pos2.VCell()][pos2.HCell()]->GetCard();
+	Cell* pCell1 = cellList[pos1.VCell()][pos1.HCell()];
+	pCell1->SetCard(NULL);
+	Cell* pCell2 = cellList[pos2.VCell()][pos2.HCell()];
+	pCell2->SetCard(NULL);
+	if (pCard1 != NULL)
+	{
+		pCell2->SetCard(pCard1);
+		pCard1->SetPosition(pos2);
+	}
+	if (pCard2 != NULL)
+	{
+		pCell1->SetCard(pCard2);
+		pCard2->SetPosition(pos1);
+	}
+}
+
+void Grid::clear()
+{
+	if (selectedcard == NULL)
+		return;
+	CellPosition pos = selectedcard->GetPosition();
+	Cell* pCell = cellList[pos.VCell()][pos.HCell()];
+	pCell->highlight(false);
+	selectedcard = NULL;
 }
 
 Grid::~Grid()
