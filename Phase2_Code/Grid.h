@@ -80,6 +80,7 @@ public:
 	bool selectcard(CellPosition& p);
 	void switchcells(CellPosition pos1, CellPosition pos2); //omar made it
 	void clear(); //omar made it 
+	int countcells(); //omar made it 
 	void saveall(ofstream& fout);
 	~Grid(); // A destructor for any needed deallcations
 };

@@ -19,10 +19,18 @@ void SaveGridAction::Execute()
 {
 	ReadActionParameters();
 	Grid* pGrid = pManager->GetGrid();
-	ofstream fout;
-	if (!fout.is_open())
+	if (filename == "")
+	{
 		return;
+	}
+	ofstream fout;
 	fout.open(filename);
+	if (!fout.is_open())
+	{
+		pGrid->PrintErrorMessage("Error: The file is not open.");
+		return;
+	}
+	fout << pGrid->countcells() << " "<<endl;
 	pGrid->saveall(fout);
 	fout.close();
 }
