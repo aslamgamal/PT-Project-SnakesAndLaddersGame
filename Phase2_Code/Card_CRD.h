@@ -21,8 +21,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Moves the player to the next/previous card
 
-	virtual void Save(ofstream& OutFile);
-	virtual void Load(ifstream& InFile);
+	virtual void save(ofstream& fout);
+	virtual void load(istream& fin);
 
 	virtual ~Card_CRD(); // A Virtual Destructor
 
