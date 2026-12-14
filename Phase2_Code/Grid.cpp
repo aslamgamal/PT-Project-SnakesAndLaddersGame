@@ -255,6 +255,11 @@ bool Grid::selectcard(CellPosition& p)
 	return true;
 }
 
+void Grid::NewGame()
+{
+
+}
+
 void Grid::switchcells(CellPosition pos1, CellPosition pos2)
 {
 	if (!pos1.IsValidCell() || !pos2.IsValidCell())

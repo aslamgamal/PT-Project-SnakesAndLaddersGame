@@ -35,11 +35,11 @@ public:
 
 	// ====== Game Functions ======
 
-	bool Kill(Player* p); // Helper Kill
-	void Kill(Grid* pGrid);
+	bool Kill(Player* p); // Helper Kill (ASLAM)
+	void Kill(Grid* pGrid); // (ASLAM)
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
-	
+	void Reset(Grid* pGrid);
 	void AppendPlayerInfo(string & playersInfo) const; // Appends player's info to the input string, 
 	                                                   // for example: P0(health, lives)
 
