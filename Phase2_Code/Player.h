@@ -35,8 +35,8 @@ public:
 
 	// ====== Game Functions ======
 
-	bool Kill(Player* p); 
-
+	bool Kill(Player* p); // Helper Kill
+	void Kill(Grid* pGrid);
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
 	

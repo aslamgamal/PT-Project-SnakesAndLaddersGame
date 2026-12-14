@@ -76,14 +76,18 @@ void Player::ClearDrawing(Output* pOutput) const
 
 bool Player::Kill(Player* p)
 {
-	Cell pos(8, 0);
-	Cell* pc = &pos; 
-	p->lives -= lives;
+	if (lives <= 0)
+		return false;
+	p->lives --;
 	p->health = 100;
-	p->SetCell(pc);
-	return false;
+	return true;
 }
 
+void Player::Kill(Grid* pGrid)
+{
+	if (Kill(this))
+		pGrid->UpdatePlayerCell(this, CellPosition(1));
+}
 void Player::Move(Grid * pGrid, int diceNumber)
 {
 
@@ -109,7 +113,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	if (pGrid->isExistingPlayer(&cc))
 	{
 		Player* pp = pGrid->GetExistingPlayer();
-		p->Kill(pp);
+		pp->Kill(pGrid);
 	}
 	// 5- Apply() the card of the reached destination cell (if any)
 	if (c->GetCard() != NULL)
