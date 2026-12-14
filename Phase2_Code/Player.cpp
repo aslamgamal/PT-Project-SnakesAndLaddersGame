@@ -52,6 +52,11 @@ void Player::TakeDamage(Grid*pGrid,int d)
 	}
 }
 
+void Player::SendToStart(Grid* pGrid)
+{
+	pGrid->UpdatePlayerCell(this, CellPosition(1));
+}
+
 void Player::SetHealth(int health)
 {
 	// health is always between 0 and 100

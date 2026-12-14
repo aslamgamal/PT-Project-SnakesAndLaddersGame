@@ -36,10 +36,12 @@ void Card_KNG::Killplayers(Grid* pGrid)
 		}
 	}
 }
-void Card_KNG::increasecount()
+
+bool Card_KNG::Canbeadded(Grid* pGrid)
 {
-	count++;
+	return pGrid->Countcardswithcode("KNG") < 2;
 }
+
 int Card_KNG::getcount()
 {
 	return count;

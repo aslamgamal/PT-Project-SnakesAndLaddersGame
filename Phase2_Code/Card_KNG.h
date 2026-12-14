@@ -9,7 +9,7 @@ public:
     virtual void Apply(Grid* pGrid, Player* pPlayer);
     virtual void Range(Grid* pGrid, bool highlighted);
     void Killplayers(Grid* pGrid);
-    void increasecount();
+    virtual bool Canbeadded(Grid*pGrid);
     int getcount();
     Card* copy() const;
     void save(ofstream& fout);

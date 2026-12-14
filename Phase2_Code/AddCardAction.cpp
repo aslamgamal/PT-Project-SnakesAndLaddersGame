@@ -80,6 +80,11 @@ void AddCardAction::Execute()
 		pCard->ReadCardInputs(pGrid); // This function also sets the data members of the card
 		pCard->setID(pGrid->getnextcardID());
 		// C- Add the card object to its Cell
+		if (!pCard->Canbeadded(pGrid)) {
+			pGrid->PrintErrorMessage("Error: the grid cannot have more than two kings ");
+			delete pCard;
+			return;
+		}
 		bool added = pGrid->AddCardToCell(pCard);
 		Output* pOutput = pManager->GetGrid()->GetOutput();
 		pOutput->ClearStatusBar();

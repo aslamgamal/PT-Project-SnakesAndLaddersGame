@@ -127,6 +127,13 @@ void Grid::Damageplayeratcell(CellPosition pos)
 	}
 }
 
+void Grid::SendPlayersToStartAtCell(const CellPosition& pos)
+{
+	for (int i = 0; i < MaxPlayerCount; i++)
+		if (playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum())
+			playerList[i]->SendToStart(this);
+}
+
 
 
 // ========= Setters and Getters Functions =========
@@ -221,7 +228,7 @@ void Grid::SetCellHighlighted(CellPosition pos, bool highlighted)
 {
 	if (pos.IsValidCell()) {
 		Cell* pCell = cellList[pos.VCell()][pos.HCell()];
-		pCell->SetHighlighted(highlighted);
+		pCell->highlight(highlighted);
 		pCell->Draw(pOutput);
 	}
 }
@@ -230,6 +237,19 @@ void Grid::ReDrawAllPlayers()
 {
 		for (int i = 0; i < MaxPlayerCount; i++)
 			playerList[i]->Draw(pOutput);	
+}
+
+int Grid::Countcardswithcode(string code)
+{
+	int count = 0;
+	for (int i = 0; i < NumVerticalCells; i++)
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			Card* pCard = cellList[i][j]->GetCard();
+			if (pCard && pCard->GetCardCode() == code)
+				count++;
+		}
+	return count;
 }
 
 void Grid::UpdateInterface() const

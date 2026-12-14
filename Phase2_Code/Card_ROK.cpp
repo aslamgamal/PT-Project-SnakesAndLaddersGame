@@ -7,6 +7,24 @@ Card_ROK::Card_ROK(const CellPosition& pos):ChessCard(pos)
 
 void Card_ROK::Apply(Grid* pGrid, Player* pPlayer)
 {
+	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ">. Click to continue ...");
+	Range(pGrid, true);
+	pGrid->PrintErrorMessage("Click on a player in a highlighted cell");
+	CellPosition clicked = pGrid->GetInput()->GetCellClicked();
+	if (IsInRange(clicked))
+		pGrid->SendPlayersToStartAtCell(clicked);
+	Range(pGrid, false);
+}
+
+bool Card_ROK::IsInRange(const CellPosition& target) const
+{
+	if (!target.IsValidCell())
+		return false;                                   
+
+	bool sameRow = (target.VCell() == position.VCell());
+	bool sameCol = (target.HCell() == position.HCell());
+
+	return (sameRow || sameCol) && !(sameRow && sameCol);
 }
 
 void Card_ROK::Range(Grid* pGrid, bool highlighted)

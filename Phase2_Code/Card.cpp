@@ -51,9 +51,9 @@ void Card::ReadCardInputs(Grid * pGrid)
 	// and if we make it pure virtual, that will make those Cards abstract classes
 }
 
-bool Card::IsValidPlacement(Grid* pGrid)
+bool Card::Canbeadded(Grid* pGrid)
 {
-	return false;
+	return true;
 }
 
 bool Card::SetPosition(CellPosition& pos)
