@@ -144,6 +144,10 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 void Player::Reset(Grid* pGrid)
 {
+	pGrid->UpdatePlayerCell(this, CellPosition(1));  
+	lives = 3;                  
+	health = 100;
+	justRolledDiceNum = 0;
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

@@ -17,10 +17,11 @@ void InputDiceValue::ReadActionParameters()
 	Output* pOutput = pManager->GetGrid()->GetOutput();
 	pOutput->PrintMessage("Input a dice roll value: ");
 	int m = pInput->GetInteger(pOutput); // THE INPUT VALUE FOR THE DISCUSSION TESTING!!!!!!!!!!
-	while (m < 1 || m > 6) //Validating the input
+	if (m < 1 || m > 6) //Validating the input
 	{
 		pGrid->PrintErrorMessage("Invalid dice value! (Interval between 1 and 6)");
-		m = pInput->GetInteger(pOutput);
+		InVal = 0;
+		return;
 	}
 	InVal = m;
 	pOutput->ClearStatusBar();

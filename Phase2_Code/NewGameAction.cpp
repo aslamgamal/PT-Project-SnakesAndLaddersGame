@@ -13,13 +13,11 @@ void NewGameAction::ReadActionParameters()
 
 void NewGameAction::Execute()
 {
-	Output* pOut = pManager->GetGrid()->GetOutput();
-	Input* pIn = pManager->GetGrid()->GetInput();
-	Grid* pGrid = pManager->GetGrid();
-	for (int i = 0; i < MaxPlayerCount; i++)
-	{
-		pGrid->
-	}
+    Grid* pGrid = pManager->GetGrid();
+
+    pGrid->ResetGame();   
+
+    pGrid->GetOutput()->PrintMessage("New game started!");
 }
 
 NewGameAction::~NewGameAction()

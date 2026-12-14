@@ -34,7 +34,6 @@ public:
 	void ClearDrawing(Output* pOutput) const;	// Clears the Player's Circle from its current cell
 
 	// ====== Game Functions ======
-
 	bool Kill(Player* p); // Helper Kill (ASLAM)
 	void Kill(Grid* pGrid); // (ASLAM)
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 

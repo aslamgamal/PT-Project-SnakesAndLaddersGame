@@ -14,6 +14,7 @@ void ExitAction::ReadActionParameters()
 
 void ExitAction::Execute()
 {
+	pManager->GetGrid()->GetOutput()->PrintMessage("Closing the game ...");
 }
 
 ExitAction::~ExitAction()

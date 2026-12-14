@@ -11,18 +11,13 @@ void ToPlayModeAction::ReadActionParameters()
 }
 void ToPlayModeAction::Execute()
 {
-	Output* pOut = pManager->GetGrid()->GetOutput();
-	Input* pIn = pManager->GetGrid()->GetInput();
-	Grid* pGrid = pManager->GetGrid();
-	Player* p();
-	// 1- Update Toolbar
-	pOut->CreatePlayModeToolBar();
-	// 2- Update Statusbar
-	pOut->ClearStatusBar();
-	// 3- Remove Selected Cards
-	pGrid->clear();
-	// 4- Draw Players 
-	
+    Grid* pGrid = pManager->GetGrid();
+
+    pGrid->ClearHighlights();      
+    pGrid->ResetGame();            
+    pGrid->UpdateInterface();      
+    pGrid->GetOutput()->CreatePlayModeToolBar();   
+    pGrid->GetOutput()->ClearStatusBar();
 }
 ToPlayModeAction::~ToPlayModeAction()
 {

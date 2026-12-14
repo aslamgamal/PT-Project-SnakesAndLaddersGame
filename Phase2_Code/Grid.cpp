@@ -235,6 +235,21 @@ bool Grid::isExistingPlayer(Cell* c)
 	return false;
 }
 
+void Grid::ResetGame()
+{
+	for (int i = 0; i < MaxPlayerCount; i++)
+		playerList[i]->Reset(this);    
+	currPlayerNumber = 0;            
+	endGame = false;
+}
+
+void Grid::ClearHighlights()
+{
+	for (int i = 0; i < NumVerticalCells; i++)
+		for (int j = 0; j < NumHorizontalCells; j++)
+			cellList[i][j]->highlight(false);
+}
+
 bool Grid::selectcard(CellPosition& p)
 {
 	if (!p.IsValidCell())
