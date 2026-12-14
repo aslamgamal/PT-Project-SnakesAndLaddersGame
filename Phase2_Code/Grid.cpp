@@ -30,17 +30,35 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize endGame with false
 	endGame = false;
+	// initialize next card ID to 0, omar made this
+	nextcardID = 0;
+	// omar made this, set selected card to null
+	selectedcard = NULL;
 }
 
-
+int Grid::getnextcardID()
+{
+	return nextcardID++;
+}
+bool Grid::setnextcardID(int nextID) // omar made it
+{
+	if (nextID < 0 || nextID == nextcardID)
+	{
+		return false;
+	}
+	nextcardID = nextID;
+	return true;
+	
+}
 // ========= Adding or Removing Cards to Cells =========
 
 
 bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is needed
 {
 	// Get the cell position of pNewCard
+	if (pNewCard == NULL)
+		return false;
 	CellPosition pos = pNewCard->GetPosition();
-
 	if (pos.IsValidCell()) // Check if valid position
 	{
 		// Get the previous Card of the Cell
@@ -61,9 +79,16 @@ void Grid::RemoveCardFromCell(const CellPosition & pos)
 	if (pos.IsValidCell()) // Check if valid position
 	{
 		// Note: you can deallocate the object here before setting the pointer to null if it is needed
-
+		Cell* checkingcell = cellList[pos.VCell()][pos.HCell()];
+		Card* temp = checkingcell->GetCard();
+		if (temp == selectedcard)
+		{
+			selectedcard = NULL;
+			checkingcell->highlight(false);
+		}
 		cellList[pos.VCell()][pos.HCell()]->SetCard(NULL);
 	}
+
 }
 
 void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
@@ -113,6 +138,7 @@ Output * Grid::GetOutput() const
 void Grid::SetClipboard(Card * pCard) // to be used in copy/cut
 {
 	// you may update slightly in implementation if you want (but without breaking responsibilities)
+	delete clipboard;
 	clipboard = pCard;
 }
 
@@ -138,6 +164,16 @@ void Grid::AdvanceCurrentPlayer()
 
 // ========= Other Getters =========
 
+
+void Grid::SetSelectedCard(Card* c)
+{
+	selectedcard = c;
+}
+
+Card* Grid::GetSelectedCard()
+{
+	return selectedcard;
+}
 
 Player * Grid::GetCurrentPlayer() const
 {
@@ -210,6 +246,112 @@ void Grid::PrintErrorMessage(string msg)
 }
 
 
+bool Grid::selectcard(CellPosition& p)
+{
+	if (!p.IsValidCell())
+	{
+		return false;
+	}
+	Cell* pCell = cellList[p.VCell()][p.HCell()];
+	Card* pCard = pCell->GetCard();
+	if (!pCard)
+		return false;
+	if (selectedcard != NULL)
+	{
+		CellPosition oldP =  selectedcard->GetPosition();
+		cellList[oldP.VCell()][oldP.HCell()]->highlight(false);
+	}
+	selectedcard = pCard;
+	pCell->highlight(true);
+	return true;
+}
+
+void Grid::switchcells(CellPosition pos1, CellPosition pos2)
+{
+	if (!pos1.IsValidCell() || !pos2.IsValidCell())
+	{
+		PrintErrorMessage("Error: This is not a valid cell");
+		return;
+	}
+	Card* pCard1 = cellList[pos1.VCell()][pos1.HCell()]->GetCard();
+	Card* pCard2 = cellList[pos2.VCell()][pos2.HCell()]->GetCard();
+	Cell* pCell1 = cellList[pos1.VCell()][pos1.HCell()];
+	pCell1->SetCard(NULL);
+	Cell* pCell2 = cellList[pos2.VCell()][pos2.HCell()];
+	pCell2->SetCard(NULL);
+	if (pCard1 != NULL)
+	{
+		pCell2->SetCard(pCard1);
+		pCard1->SetPosition(pos2);
+	}
+	if (pCard2 != NULL)
+	{
+		pCell1->SetCard(pCard2);
+		pCard2->SetPosition(pos1);
+	}
+}
+
+void Grid::clear()
+{
+	if (selectedcard == NULL)
+		return;
+	CellPosition pos = selectedcard->GetPosition();
+	Cell* pCell = cellList[pos.VCell()][pos.HCell()];
+	pCell->highlight(false);
+	selectedcard = NULL;
+}
+
+int Grid::countcells()
+{
+	int count = 0;
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			if (cellList[i][j]->GetCard() != NULL)
+			{
+				count++;
+			}
+		}
+	}
+	return count;
+}
+
+void Grid::saveall(ofstream& fout)
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			 Card* check = cellList[i][j]->GetCard();
+			 if (check)
+				 check->save(fout);
+		}
+	}
+}
+
+void Grid::removeall()
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+
+			Card* removedcard = cellList[i][j]->GetCard();
+			if (removedcard != NULL)
+			{
+				if (selectedcard != NULL)
+				{
+					CellPosition pos = selectedcard->GetPosition();
+					cellList[pos.VCell()][pos.HCell()]->highlight(false);
+					selectedcard = NULL;
+				}
+				CellPosition removedpos = removedcard->GetPosition();
+				RemoveCardFromCell(removedpos);
+			}
+		}
+	}
+}
 Grid::~Grid()
 {
 	delete pInput;
@@ -229,4 +371,5 @@ Grid::~Grid()
 	{
 		delete playerList[i];
 	}
+	delete clipboard;
 }

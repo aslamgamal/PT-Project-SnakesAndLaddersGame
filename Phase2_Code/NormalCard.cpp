@@ -11,6 +11,11 @@ NormalCard::~NormalCard()
 }
 
 
+Card* NormalCard::copy() const
+{
+	return nullptr;
+}
+
 color NormalCard::GetCellColor()
 {
 	return UI.CellColor_HasNormCard;

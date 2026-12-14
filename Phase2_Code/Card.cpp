@@ -1,14 +1,30 @@
 #include "Card.h"
-
+#include <fstream>
 
 Card::Card(const CellPosition & pos) // sets the cell position of the Card
 {
 	position = pos; // Sets Position
+	ID = 0;
 }
-
 CellPosition Card::GetPosition() const
 {
 	return position;
+}
+
+int Card::getID() const
+{
+	return ID;
+}
+
+bool Card::setID(int id)
+{
+	if (id > 0)
+	{
+		ID = id;
+		return true;
+	}
+	else
+		return false;
 }
 
 void Card::SetCardCode(string ccode)
@@ -17,7 +33,6 @@ void Card::SetCardCode(string ccode)
 
 	cardCode = ccode; 
 }
-
 string Card::GetCardCode()
 {
 	return cardCode;
@@ -36,6 +51,23 @@ void Card::ReadCardInputs(Grid * pGrid)
 	// and if we make it pure virtual, that will make those Cards abstract classes
 }
 
+bool Card::SetPosition(CellPosition& pos)
+{
+	if(!pos.IsValidCell())
+		return false;
+	position = pos;
+	return true;
+}
+
+ void Card::save(ofstream& fout)
+{
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
+}
+
+ void Card::load(istream& fin)
+ {
+	
+ }
 
 Card::~Card()
 {
