@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Grid.h"
 #include "Cell.h"
 
@@ -17,18 +16,17 @@ class Player
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
-
+	Player();
 	// ====== Setters and Getters ======
 
 	void SetCell(Cell * cell);		// A setter for the pCell
 	Cell* GetCell() const;			// A getter for the pCell
-
+	void SetHealth(int health);
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
 
 	///TODO: You can add setters and getters for data members here (if needed)
-	void sethealth(int health);
-	int gethealth();
+
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOutput) const;			// Draws the Player's Circle on its current cell
@@ -36,7 +34,9 @@ public:
 	void ClearDrawing(Output* pOutput) const;	// Clears the Player's Circle from its current cell
 
 	// ====== Game Functions ======
-	void TakeDamage(Grid* pGrid, int d);
+
+	bool Kill(Player* p); // Helper Kill
+	void Kill(Grid* pGrid);
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
 	
