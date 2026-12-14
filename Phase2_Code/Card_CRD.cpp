@@ -66,15 +66,12 @@ void Card_CRD::Apply(Grid* pGrid, Player* pPlayer)
 		pTarget->Apply(pGrid, pPlayer);
 }
 
-void Card_CRD::Save(ofstream& OutFile)
+void Card_CRD::save(ofstream& fout)
 {
-	SaveCommon(OutFile);
-	OutFile << " " << (goNext ? "next" : "previous") << endl;
+	
 }
 
-void Card_CRD::Load(ifstream& InFile)
+void Card_CRD::load(ifstream& fin)
 {
-	string direction;
-	InFile >> direction;
-	SetDirection(direction);
+
 }
