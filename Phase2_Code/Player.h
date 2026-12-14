@@ -30,7 +30,7 @@ public:
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
 	void TakeDamage(Grid*pGrid,int d);
-
+	void SendToStart(Grid* pGrid);
 	///TODO: You can add setters and getters for data members here (if needed)
 
 

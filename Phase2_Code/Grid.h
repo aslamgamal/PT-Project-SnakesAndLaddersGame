@@ -64,8 +64,11 @@ public:
 	void AdvanceCurrentPlayer();     // Increments the currPlayerNum and if reaches MaxPlayerCount reset to 0 (using %)
 	void Killplayeratcell(CellPosition pos);
 	void Damageplayeratcell(CellPosition pos);
+	void SendPlayersToStartAtCell(const CellPosition& pos);
 	void SetCellHighlighted(CellPosition pos, bool highlighted);
 	void ReDrawAllPlayers();
+	int Countcardswithcode(string code);
+
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 	
 	// ======= Added By Mostafa ========
