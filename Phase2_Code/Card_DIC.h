@@ -24,8 +24,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Gives an extra roll or makes the player skip his next roll
 
-	virtual void Save(ofstream& OutFile);
-	virtual void Load(ifstream& InFile);
+	virtual void save(ofstream& fout);
+	virtual void load(istream& fin);
 
 	virtual ~Card_DIC(); // A Virtual Destructor
 };
