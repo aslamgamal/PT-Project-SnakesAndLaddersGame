@@ -1,5 +1,4 @@
 #pragma once
-
 #include "Grid.h"
 #include "Cell.h"
 
@@ -17,12 +16,12 @@ class Player
 public:
 
 	Player(Cell * pCell, int playerNum); // Constructor making any needed initializations
-
+	Player();
 	// ====== Setters and Getters ======
 
 	void SetCell(Cell * cell);		// A setter for the pCell
 	Cell* GetCell() const;			// A getter for the pCell
-
+	void SetHealth(int health);
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
 
@@ -36,6 +35,8 @@ public:
 
 	// ====== Game Functions ======
 
+	bool Kill(Player* p); // Helper Kill
+	void Kill(Grid* pGrid);
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
 	

@@ -53,6 +53,11 @@ bool Grid::setnextcardID(int nextID) // omar made it
 // ========= Adding or Removing Cards to Cells =========
 
 
+Player* Grid::GetExistingPlayer()
+{
+	return ExistingPlayer;
+}
+
 bool Grid::AddCardToCell(Card * pNewCard)  ///TODO: think if any validation is needed
 {
 	// Get the cell position of pNewCard
@@ -103,6 +108,8 @@ void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 	// Draw the player's circle on the new cell position
 	player->Draw(pOutput);
 }
+
+
 
 
 // ========= Setters and Getters Functions =========
@@ -213,6 +220,20 @@ void Grid::PrintErrorMessage(string msg)
 	pOutput->ClearStatusBar();
 }
 
+
+bool Grid::isExistingPlayer(Cell* c)
+{
+	for (int i = 0; i < currPlayerNumber; i++)
+	{
+		if (c == playerList[i]->GetCell())
+		{
+			ExistingPlayer = playerList[i];
+			return true;
+		}
+	}
+	ExistingPlayer = NULL;
+	return false;
+}
 
 bool Grid::selectcard(CellPosition& p)
 {

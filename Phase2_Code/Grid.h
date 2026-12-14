@@ -19,6 +19,7 @@ class Grid
 	int nextcardID; //omar made it
 	Cell * cellList[NumVerticalCells][NumHorizontalCells];  // An array of "Pointers" to All Cells of the Grid Cells
 															// We make it array of pointers not objects because
+	Player* ExistingPlayer;
 															// there are NO default constructor for class Cell
 	Player* playerList[MaxPlayerCount]; // An array of "Pointers" to the Players of the Game (MaxPlayerCount Players)
 	int currPlayerNumber;   // The player number that has the turn to play 
@@ -36,6 +37,7 @@ public:
 	bool setnextcardID(int nextID); //omar made it
 	// ========= Adding or Removing Cards to Cells =========
 
+
 	bool AddCardToCell(Card * pNewCard);		 // Adds a Card to the Cell of its "position" data member
 	                                             // only if the Cell does NOT already contain an object, 
 	                                             // otherwise return false and don't add
@@ -44,12 +46,14 @@ public:
 
 	void UpdatePlayerCell(Player * player, const CellPosition & newPosition); // Update the player's pCell with the cellList's Cell pointer of the "newPosition",
 	                                                                          // Clears the player's circle from the previous cell
-	    																	  // and  Draws it in the new cell
+	   																	  // and  Draws it in the new cell
 
 	// ========= Setters and Getters Functions =========
 
 	Input * GetInput() const;	// Gets a Pointer to the Input
 	Output * GetOutput() const; // Gets a Pointer to the Output 
+
+	Player* GetExistingPlayer();
 
 	void SetClipboard(Card * card);  // A setter to be used in copy/cut (in order NOT to break class responsibilities)
 	Card * GetClipboard() const;	 // A getter to be used in paste (in order NOT to break class responsibilities)
@@ -76,6 +80,8 @@ public:
 
 	void PrintErrorMessage(string msg); // Prints an error message on statusbar, Waits for mouse click then clears statusbar
 									    // We added this function once here because it is used many times by other classes
+
+	bool isExistingPlayer(Cell* c);
 
 	bool selectcard(CellPosition& p);
 	void switchcells(CellPosition pos1, CellPosition pos2); //omar made it
