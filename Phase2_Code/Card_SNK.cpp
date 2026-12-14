@@ -52,13 +52,11 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->UpdatePlayerCell(pPlayer, newPos);
 }
 
-void Card_SNK::Save(ofstream& OutFile)
+void Card_SNK::save(ofstream& fout)
 {
-	SaveCommon(OutFile);
-	OutFile << " " << rows << endl;
+	
 }
 
-void Card_SNK::Load(ifstream& InFile)
+void Card_SNK::load(ifstream& fin)
 {
-	InFile >> rows;
 }
