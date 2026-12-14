@@ -59,6 +59,12 @@ bool Card::SetPosition(CellPosition& pos)
 	return true;
 }
 
+bool Card::IsValidPlacement(Grid* pGrid) const // Mostafa Added This
+{
+	// Base rule: the position must be a valid cell
+	return position.IsValidCell();
+}
+
  void Card::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
