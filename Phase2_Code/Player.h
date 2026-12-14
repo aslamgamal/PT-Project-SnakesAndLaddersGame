@@ -27,7 +27,8 @@ public:
 	int GetLives() const;			// a getter for the lives
 
 	///TODO: You can add setters and getters for data members here (if needed)
-
+	void sethealth(int health);
+	int gethealth();
 	// ====== Drawing Functions ======
 
 	void Draw(Output* pOutput) const;			// Draws the Player's Circle on its current cell
@@ -35,7 +36,7 @@ public:
 	void ClearDrawing(Output* pOutput) const;	// Clears the Player's Circle from its current cell
 
 	// ====== Game Functions ======
-
+	void TakeDamage(Grid* pGrid, int d);
 	void Move(Grid * pGrid, int diceNumber);	// Moves the Player with the passed diceNumber 
 	                                            // and Applies the card's effect (if any) of the destination cell 
 	

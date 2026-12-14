@@ -45,7 +45,8 @@ public:
 	void UpdatePlayerCell(Player * player, const CellPosition & newPosition); // Update the player's pCell with the cellList's Cell pointer of the "newPosition",
 	                                                                          // Clears the player's circle from the previous cell
 	    																	  // and  Draws it in the new cell
-
+	void Killplayeratcell(CellPosition pos);
+	void Damageplayeratcell(CellPosition pos);
 	// ========= Setters and Getters Functions =========
 
 	Input * GetInput() const;	// Gets a Pointer to the Input
@@ -66,7 +67,8 @@ public:
 	Player * GetCurrentPlayer() const;	// Gets a Pointer to the Current Player	                                    
 
 	// ========= User Interface Functions =========
-
+	void SetCellHighlighted(CellPosition pos, bool highlighted);
+	void ReDrawAllPlayers();
 	void UpdateInterface() const;		// It Updates the Grid according to the last state of the game
 	                                    // In Design mode, it draws all cells/cards THEN all players
 	                                    // In Play mode, it only draws the player's info on the right side of the toolbar

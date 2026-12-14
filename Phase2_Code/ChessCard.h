@@ -17,7 +17,7 @@ public:
 	///TODO: decide the parent virtual functions to override here (if any)
 
 	///TODO: Add the NEW VIRTUAL FUNCTIONS needed for Chess Cards 
-
+	virtual void Range(Grid* pGrid) = 0;
 	virtual ~ChessCard();
 };
 

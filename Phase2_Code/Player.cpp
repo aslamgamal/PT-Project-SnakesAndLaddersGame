@@ -33,6 +33,16 @@ int Player::GetLives() const
 	return lives;
 }
 
+void Player::sethealth(int health)
+{
+	this->health = health;
+}
+
+int Player::gethealth()
+{
+	return health;
+}
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOutput) const
@@ -41,7 +51,7 @@ void Player::Draw(Output* pOutput) const
 
 
 	///TODO: use the appropriate output function to draw the player with "playerColor"
-
+	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 }
 
 void Player::ClearDrawing(Output* pOutput) const
@@ -50,19 +60,31 @@ void Player::ClearDrawing(Output* pOutput) const
 
 	color cellColor;
 
-
 	///TODO: Use UI.CellColor_NoCard, UI.CellColor_HasNormCard, UI.CellColor_HasChessCard 
 	//       appropriately to set the cellColor variable. 
 	//       You will use pCell->GetCard() of class Cell and GetCellColor() of class Card
 	//       (Note: NO need for the dynamic_cast here to know the color, 
 	//              the virtual GetCellColor() performs the operation)
-	
+Card*pCard=pCell->GetCard();
+if (pCard) {
+	cellColor = pCard->GetCellColor();
+}
+else
+cellColor = UI.CellColor_NoCard;
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
-
+pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 }
 
 // ====== Game Functions ======
+
+void Player::TakeDamage(Grid* pGrid, int d)
+{
+	health -= d;
+	if (health <= 0) {
+		Kill(pGrid);
+	}
+}
 
 void Player::Move(Grid * pGrid, int diceNumber)
 {

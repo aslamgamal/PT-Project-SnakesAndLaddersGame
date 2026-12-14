@@ -34,6 +34,11 @@ bool Cell::SetCard(Card * pGObj)
 	return true;
 }
 
+void Cell::SetHighlighted(bool h)
+{
+	highlighted = h;
+}
+
 Card * Cell::GetCard() const
 {
 	return pCard;
