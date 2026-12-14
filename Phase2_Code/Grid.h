@@ -62,7 +62,10 @@ public:
 	bool GetEndGame() const;		 // A getter for endGame data member
 
 	void AdvanceCurrentPlayer();     // Increments the currPlayerNum and if reaches MaxPlayerCount reset to 0 (using %)
-
+	void Killplayeratcell(CellPosition pos);
+	void Damageplayeratcell(CellPosition pos);
+	void SetCellHighlighted(CellPosition pos, bool highlighted);
+	void ReDrawAllPlayers();
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 	
 	// ======= Added By Mostafa ========

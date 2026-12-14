@@ -3,7 +3,10 @@
 #include "Input.h"
 #include "Output.h"
 #include "Card_LDR.h"
-
+#include "Card_KNG.h"
+#include "Card_QUN.h"
+#include "Card_ROK.h"
+#include "Card_NYT.h"
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
 	// Initializes the pManager pointer of Action with the passed pointer
@@ -46,13 +49,23 @@ void AddCardAction::Execute()
 	if (cardCode == "")
 		return;
 	// 2- If condition on the "cardCode" and create the appropriate card object type
-
+	Grid* pGrid = pManager->GetGrid(); // new pos of pGrid
 	Card * pCard = NULL; // will point to the card object type
 	if (cardCode == "LDR")
 		pCard = new Card_LDR(cardPosition);
+	else if (cardCode == "KNG")
+	{
+		pCard = new Card_KNG(cardPosition);
+		
+	}
+	else if (cardCode == "ROK")
+		pCard = new Card_ROK(cardPosition);
+	else if (cardCode == "QUN")
+		pCard = new Card_QUN(cardPosition);
+	else if (cardCode == "NYT")
+		pCard = new Card_NYT(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
-	Grid* pGrid = pManager->GetGrid(); // new pos of pGrid
 	if (!pCard)
 	{
 		pGrid->PrintErrorMessage("Error: No Card Type Choosen.");
@@ -68,6 +81,9 @@ void AddCardAction::Execute()
 		pCard->setID(pGrid->getnextcardID());
 		// C- Add the card object to its Cell
 		bool added = pGrid->AddCardToCell(pCard);
+		Output* pOutput = pManager->GetGrid()->GetOutput();
+		pOutput->ClearStatusBar();
+		
 
 		// D- if the Card cannot be added in the Cell, Print the appropriate error message on statusbar
 		if (!added)

@@ -47,6 +47,17 @@ int Player::GetLives() const
 	return lives;
 }
 
+void Player::TakeDamage(Grid*pGrid,int d)
+{
+	if (lives == 0) {
+		return;
+	}
+	health -= d;
+	if (health <= 0) {
+		Kill(pGrid);
+	}
+}
+
 void Player::SetHealth(int health)
 {
 	// health is always between 0 and 100

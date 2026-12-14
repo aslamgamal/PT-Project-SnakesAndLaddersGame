@@ -109,6 +109,23 @@ void Grid::UpdatePlayerCell(Player * player, const CellPosition & newPosition)
 	player->Draw(pOutput);
 }
 
+void Grid::Killplayeratcell(CellPosition pos)
+{
+	for (int i = 0;i < MaxPlayerCount;i++) {
+		if (playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum()) {
+			playerList[i]->Kill(this);
+		}
+	}
+}
+
+void Grid::Damageplayeratcell(CellPosition pos)
+{
+	for (int i = 0;i < MaxPlayerCount;i++) {
+		if (playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum()) {
+			playerList[i]->TakeDamage(this, 25);
+		}
+	}
+}
 
 
 
@@ -199,6 +216,21 @@ Card* Grid::GetPreviousCard(const CellPosition & from) const
 
 // ========= User Interface Functions =========
 
+
+void Grid::SetCellHighlighted(CellPosition pos, bool highlighted)
+{
+	if (pos.IsValidCell()) {
+		Cell* pCell = cellList[pos.VCell()][pos.HCell()];
+		pCell->SetHighlighted(highlighted);
+		pCell->Draw(pOutput);
+	}
+}
+
+void Grid::ReDrawAllPlayers()
+{
+		for (int i = 0; i < MaxPlayerCount; i++)
+			playerList[i]->Draw(pOutput);	
+}
 
 void Grid::UpdateInterface() const
 {
