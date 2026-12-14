@@ -163,6 +163,33 @@ Player * Grid::GetCurrentPlayer() const
 	return playerList[currPlayerNumber];
 }
 
+// ====== Added By Mostafa ======
+Card* Grid::GetNextCard(const CellPosition & from) const
+{
+	for (int num = from.GetCellNum() + 1; num <= NumVerticalCells * NumHorizontalCells; num++)
+	{
+		CellPosition pos = CellPosition::GetCellPositionFromNum(num);
+		Card * pCard = cellList[pos.VCell()][pos.HCell()]->GetCard();
+		if (pCard)
+			return pCard;
+	}
+	return NULL;
+}
+
+Card* Grid::GetPreviousCard(const CellPosition & from) const
+{
+	for (int num = from.GetCellNum() - 1; num >= 1; num--)
+	{
+		CellPosition pos = CellPosition::GetCellPositionFromNum(num);
+		Card * pCard = cellList[pos.VCell()][pos.HCell()]->GetCard();
+		if (pCard)
+			return pCard;
+	}
+	return NULL;
+}
+
+// ====== Added By Mostafa ======
+
 // ========= User Interface Functions =========
 
 
