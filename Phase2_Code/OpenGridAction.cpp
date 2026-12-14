@@ -1,0 +1,73 @@
+#include "OpenGridAction.h"
+#include "Grid.h"
+#include "Card.h"
+#include "Card_LDR.h"
+#include <istream>
+OpenGridAction::OpenGridAction(ApplicationManager* pApp):Action(pApp)
+{
+}
+
+void OpenGridAction::ReadActionParameters()
+{
+	Input* pInput = pManager->GetGrid()->GetInput();
+	Output* pOutput = pManager->GetGrid()->GetOutput();
+	pOutput->PrintMessage("Enter the file name you would like to open.");
+	filename = pInput->GetString(pOutput);
+	pOutput->ClearStatusBar();
+}
+
+void OpenGridAction::Execute()
+{
+	ReadActionParameters();
+	Grid* pGrid = pManager->GetGrid();
+	if (filename == "")
+		return;
+	ifstream fin;
+	fin.open(filename);
+	if (!fin.is_open())
+	{
+		pGrid->PrintErrorMessage("Error: this file is not open or has an incorrect name, **MAKE SURE TO INCLUDE '.txt' IN THE END**.");
+		return;
+	}
+	int count, id, cellnum;
+	int nextid = -1;
+	string cardcode;
+	fin >> count;
+	pGrid->removeall();
+	if (!fin)
+	{
+		pGrid->PrintErrorMessage("Error: the file data is incorrect.");
+		return;
+	}
+	for (int i = 0;i < count;i++)
+	{
+		fin >> id >> cardcode >> cellnum;
+		if (!fin)
+		{
+			pGrid->PrintErrorMessage("Error: the file data is incorrect.");
+			return;
+		}
+		if (cardcode == "LDR")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_LDR(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
+	}
+	fin.close();
+}
+
+OpenGridAction::~OpenGridAction()
+{
+}

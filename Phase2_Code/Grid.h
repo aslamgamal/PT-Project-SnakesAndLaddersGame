@@ -2,7 +2,7 @@
 
 #include "UI_Info.h"
 #include "DEFS.h"
-
+#include <fstream>
 #include "Input.h"
 #include "Output.h"
 #include "CellPosition.h"
@@ -26,7 +26,7 @@ class Grid
 							// currPlayerNumber is: from 0 to MaxPlayerCount - 1
 
 	Card * clipboard;	   // This is used in general in copy/cut/paste card (should be set in copy/cut and got in paste)
-	Card * selectedcard;// omar made it
+	Card * selectedcard;   // omar made it
 	bool endGame;	       // A boolean indicating if the Game is ended or not (a player reaches the end cell of the grid or not)
 
 public:
@@ -84,7 +84,11 @@ public:
 	bool isExistingPlayer(Cell* c);
 
 	bool selectcard(CellPosition& p);
-
+	void switchcells(CellPosition pos1, CellPosition pos2); //omar made it
+	void clear(); //omar made it 
+	int countcells(); //omar made it 
+	void saveall(ofstream& fout);
+	void removeall();
 	~Grid(); // A destructor for any needed deallcations
 };
 
