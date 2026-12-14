@@ -35,14 +35,7 @@ void Player::SetLives(int lives)
 		lives = 0;
 	this->lives = lives;
 	// Make any needed validations
-
-void Player::SetHealth(int health)
-{
-	if(health <= 100 && health >= 0)
-		this->health = health;
 }
-
-
 int Player::GetLives() const
 {
 	return lives;

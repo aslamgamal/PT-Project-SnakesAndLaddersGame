@@ -78,17 +78,12 @@ void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 		pPlayer->SetHealth(pPlayer->GetHealth() + amount);
 }
 
-void Card_BNS::Save(ofstream& OutFile)
+void Card_BNS::save(ofstream& fout)
 {
-	SaveCommon(OutFile);
-	OutFile << " " << (addLives ? "lives" : "health") << " " << amount << endl;
+	
 }
 
-void Card_BNS::Load(ifstream& InFile)
+void Card_BNS::load(ifstream& fin)
 {
-	string action;
-	int value;
-	InFile >> action >> value;
-	SetAction(action); // the action first, because the valid amount range depends on it
-	SetAmount(value);
+
 }

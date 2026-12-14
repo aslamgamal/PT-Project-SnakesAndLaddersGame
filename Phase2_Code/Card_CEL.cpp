@@ -1,5 +1,7 @@
 #include "Card_CEL.h"
-
+#include "CellPosition.h"
+#include "NormalCard.h"
+#include ""
 Card_CEL::Card_CEL(const CellPosition& pos) : NormalCard(pos)
 {
 	cardCode = "CEL";
@@ -49,15 +51,12 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->UpdatePlayerCell(pPlayer, destination);
 }
 
-void Card_CEL::Save(ofstream& OutFile)
+void Card_CEL::save(ofstream& fout)
 {
-	SaveCommon(OutFile);
-	OutFile << " " << destination.GetCellNum() << endl;
+	
 }
 
-void Card_CEL::Load(ifstream& InFile)
+void Card_CEL::load(ifstream& fin)
 {
-	int destNum;
-	InFile >> destNum;
-	destination = CellPosition::GetCellPositionFromNum(destNum);
+	
 }
