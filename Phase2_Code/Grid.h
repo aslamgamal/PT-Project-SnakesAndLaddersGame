@@ -90,8 +90,10 @@ public:
 									    // We added this function once here because it is used many times by other classes
 
 	bool isExistingPlayer(Cell* c);
-
+	void ResetGame();
+	void ClearHighlights();
 	bool selectcard(CellPosition& p);
+	void NewGame();
 	void switchcells(CellPosition pos1, CellPosition pos2); //omar made it
 	void clear(); //omar made it 
 	int countcells(); //omar made it 
