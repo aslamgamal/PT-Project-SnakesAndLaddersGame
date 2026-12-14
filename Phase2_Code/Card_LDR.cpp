@@ -6,6 +6,14 @@ Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell p
 	rows = 1;
 }
 
+void Card_LDR::save(ofstream& fout)
+{
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " "<<rows<<endl;
+}
+void Card_LDR::load(istream& fin)
+{
+	fin>>rows;
+}
 Card* Card_LDR::copy() const
 {
 	return  new Card_LDR(*this);
@@ -71,24 +79,13 @@ if (newV < 0)
 CellPosition newPos(newV, pos.HCell());
 pGrid->UpdatePlayerCell(pPlayer, newPos);
 
-	int newV = pos.VCell() - rows;
+	newV = pos.VCell() - rows;
 	if (newV < 0)
 		newV = 0;
-
-	CellPosition newPos(newV, pos.HCell());
+	pos.SetVCell(newV);
 	pGrid->UpdatePlayerCell(pPlayer, newPos);
 
 }
 
 //Additional parts
 
-void Card_LDR::Save(ofstream& OutFile)
-{
-	SaveCommon(OutFile);
-	OutFile << " " << rows << endl;
-}
-
-void Card_LDR::Load(ifstream& InFile)
-{
-	InFile >> rows;
-}

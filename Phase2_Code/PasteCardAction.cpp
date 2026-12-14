@@ -34,7 +34,7 @@ void PasteCardAction::Execute()
 	}
 	Card* pCopiedCard = pCard->copy();
 	pCopiedCard->setID(pGrid->getnextcardID());
-	pCopiedCard->setPosition(pastePosition);
+	pCopiedCard->SetPosition(pastePosition);
 	bool added = pGrid->AddCardToCell(pCopiedCard);
 	if (!added)
 	{

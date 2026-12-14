@@ -6,6 +6,11 @@
 #include "SelectCardAction.h"
 #include "CopyCardAction.h"
 #include "PasteCardAction.h"
+#include "MoveCardAction.h"
+#include "ShuffleCardAction.h"
+#include "SaveGridAction.h"
+#include "OpenGridAction.h"
+
 
 ///TODO: Add #include for all action types
 
@@ -71,6 +76,18 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 	case PASTE_CARD:
 		pAct = new PasteCardAction(this);
+		break;
+	case MOVE_CARD:
+		pAct = new MoveCardAction(this);
+		break;
+	case SHUFFLE_CARD:
+		pAct = new ShuffleCardAction(this);
+		break;
+	case SAVE_GRID:
+		pAct = new SaveGridAction(this);
+		break;
+	case OPEN_GRID:
+		pAct = new OpenGridAction(this);
 		break;
 	case EXIT:
 		break;

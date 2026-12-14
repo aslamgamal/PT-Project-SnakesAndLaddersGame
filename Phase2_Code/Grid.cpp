@@ -269,6 +269,57 @@ void Grid::clear()
 	selectedcard = NULL;
 }
 
+int Grid::countcells()
+{
+	int count = 0;
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			if (cellList[i][j]->GetCard() != NULL)
+			{
+				count++;
+			}
+		}
+	}
+	return count;
+}
+
+void Grid::saveall(ofstream& fout)
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+			 Card* check = cellList[i][j]->GetCard();
+			 if (check)
+				 check->save(fout);
+		}
+	}
+}
+
+void Grid::removeall()
+{
+	for (int i = NumVerticalCells - 1; i >= 0; i--)
+	{
+		for (int j = 0; j < NumHorizontalCells; j++)
+		{
+
+			Card* removedcard = cellList[i][j]->GetCard();
+			if (removedcard != NULL)
+			{
+				if (selectedcard != NULL)
+				{
+					CellPosition pos = selectedcard->GetPosition();
+					cellList[pos.VCell()][pos.HCell()]->highlight(false);
+					selectedcard = NULL;
+				}
+				CellPosition removedpos = removedcard->GetPosition();
+				RemoveCardFromCell(removedpos);
+			}
+		}
+	}
+}
 Grid::~Grid()
 {
 	delete pInput;
