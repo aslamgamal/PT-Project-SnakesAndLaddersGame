@@ -26,7 +26,6 @@ public:
 
 	void SetCell(Cell * cell);		// A setter for the pCell
 	Cell* GetCell() const;			// A getter for the pCell
-	void SetHealth(int health);
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
 	void TakeDamage(Grid*pGrid,int d);

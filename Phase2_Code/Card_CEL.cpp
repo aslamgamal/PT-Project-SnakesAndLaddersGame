@@ -1,5 +1,7 @@
 #include "Card_CEL.h"
-
+#include "CellPosition.h"
+#include "NormalCard.h"
+#include ""
 Card_CEL::Card_CEL(const CellPosition& pos) : NormalCard(pos)
 {
 	cardCode = "CEL";
