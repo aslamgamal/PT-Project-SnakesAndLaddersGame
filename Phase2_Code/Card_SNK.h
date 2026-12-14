@@ -23,8 +23,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Moves the player down the number of "rows"
 
-	virtual void Save(ofstream& OutFile);
-	virtual void Load(ifstream& InFile);
+	virtual void save(ofstream& fout);
+	virtual void load(istream& fin);
 
 	virtual ~Card_SNK(); // A Virtual Destructor
 };
