@@ -4,12 +4,13 @@
 #include "NormalCard.h"
 #include "ChessCard.h"
 
-Player::Player(Cell * pCell, int playerNum) : lives(3), health(100), playerNum(playerNum)
+Player::Player(Cell * pCell, int playerNum) : lives(3), health(100), playerNum(playerNum), justRolledDiceNum(0), extraRoll(false), skipNextRoll(false)
 {
 	this->pCell = pCell;
+		// Make all the needed initialization or validations
 
-	// Make all the needed initialization or validations
-}
+} // Constructor Edited by Mostafa
+
 
 // ====== Setters and Getters ======
 
@@ -23,20 +24,23 @@ Cell* Player::GetCell() const
 	return pCell;
 }
 
+// ======  Mostafa Edited SetLives and Add the other things below =========
+void Player::SetLives(int lives)
+{
+	// lives are always between 0 and 3
+	if (lives > 3)
+		lives = 3;
+	if (lives < 0)
+		lives = 0;
+	this->lives = lives;
+	// Make any needed validations
+
 void Player::SetHealth(int health)
 {
 	if(health <= 100 && health >= 0)
 		this->health = health;
 }
 
-void Player::SetLives(int lives)
-{
-	// Make any needed validations
-	if(lives<=3 && lives>=0)
-	{
-		this->lives = lives;
-	}
-}
 
 int Player::GetLives() const
 {
@@ -53,6 +57,48 @@ void Player::TakeDamage(Grid*pGrid,int d)
 		Kill(pGrid);
 	}
 }
+
+void Player::SetHealth(int health)
+{
+	// health is always between 0 and 100
+	if (health > 100)
+		health = 100;
+	if (health < 0)
+		health = 0;
+	this->health = health;
+}
+
+int Player::GetHealth() const
+{
+	return health;
+}
+
+int Player::GetJustRolledDiceNum() const
+{
+	return justRolledDiceNum;
+}
+
+void Player::SetExtraRoll(bool extra)
+{
+	extraRoll = extra;
+}
+
+bool Player::HasExtraRoll() const
+{
+	return extraRoll;
+}
+
+void Player::SetSkipNextRoll(bool skip)
+{
+	skipNextRoll = skip;
+}
+
+bool Player::HasSkipNextRoll() const
+{
+	return skipNextRoll;
+}
+
+// ======== Mostafa Added the Previous =========
 
 // ====== Drawing Functions ======
 

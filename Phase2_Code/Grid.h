@@ -67,6 +67,11 @@ public:
 	void SetCellHighlighted(CellPosition pos, bool highlighted);
 	void ReDrawAllPlayers();
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
+	
+	// ======= Added By Mostafa ========
+	Card * GetNextCard(const CellPosition & from) const;      // The first card after the passed cell (NULL if none)
+	Card * GetPreviousCard(const CellPosition & from) const;  // The first card before the passed cell (NULL if none)
+	// ======= Added By Mostafa =========
 
 	// ========= Other Getters =========
 	void SetSelectedCard(Card* c);
