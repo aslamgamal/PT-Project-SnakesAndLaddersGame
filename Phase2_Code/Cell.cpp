@@ -42,6 +42,7 @@ Card * Cell::GetCard() const
 }
 
 
+
 // ======= Drawing Functions ======= 
 
 void Cell::Draw(Output* pOutput) const
