@@ -3,6 +3,7 @@
 #include"Input.h"
 #include "NormalCard.h"
 #include "ChessCard.h"
+#include "ApplicationManager.h"
 
 Player::Player(Cell * pCell, int playerNum) : lives(3), health(100), playerNum(playerNum), justRolledDiceNum(0), extraRoll(false), skipNextRoll(false)
 {
@@ -98,27 +99,36 @@ bool Player::HasSkipNextRoll() const
 void Player::Draw(Output* pOutput) const
 {
 	color playerColor = UI.PlayerColors[playerNum];
-
-
+	
 	///TODO: use the appropriate output function to draw the player with "playerColor"
-
+	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, playerColor);
 }
 
 void Player::ClearDrawing(Output* pOutput) const
 {
 	// To remove the player from cell, draw the player circle with the cell background color
-
+	Card* pCard = pCell->GetCard();
 	color cellColor;
-
+	if(pCard)
+	{
+		 cellColor = pCell->GetCard()->GetCellColor();
+	}
+	else
+	{
+		cellColor = UI.CellColor_NoCard;
+	}
+	
 
 	///TODO: Use UI.CellColor_NoCard, UI.CellColor_HasNormCard, UI.CellColor_HasChessCard 
-	//       appropriately to set the cellColor variable. 
+	//       appropriately to set the cellColor variable.
+	
 	//       You will use pCell->GetCard() of class Cell and GetCellColor() of class Card
 	//       (Note: NO need for the dynamic_cast here to know the color, 
 	//              the virtual GetCellColor() performs the operation)
 	
 	
 	///TODO: use the appropriate output function to draw the player with "cellColor" (to clear it)
+	pOutput->DrawPlayer(pCell->GetCellPosition(), playerNum, cellColor);
 
 }
 
@@ -180,6 +190,14 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
+}
+
+void Player::Reset(Grid* pGrid)
+{
+	pGrid->UpdatePlayerCell(this, CellPosition(1));  
+	lives = 3;                  
+	health = 100;
+	justRolledDiceNum = 0;
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

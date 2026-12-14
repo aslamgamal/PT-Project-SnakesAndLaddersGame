@@ -211,6 +211,12 @@
     <ClCompile Include="ExitAction.cpp">
       <Filter>Actions</Filter>
     </ClCompile>
+    <ClCompile Include="InputDiceValue.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
+    <ClCompile Include="NewGameAction.cpp">
+      <Filter>Actions</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -347,6 +353,12 @@
       <Filter>Actions</Filter>
     </ClInclude>
     <ClInclude Include="ExitAction.h">
+      <Filter>Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="InputDiceValue.h">
+      <Filter>Actions</Filter>
+    </ClInclude>
+    <ClInclude Include="NewGameAction.h">
       <Filter>Actions</Filter>
     </ClInclude>
   </ItemGroup>

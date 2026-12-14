@@ -177,7 +177,9 @@
     <ClCompile Include="ExitAction.cpp" />
     <ClCompile Include="Grid.cpp" />
     <ClCompile Include="Input.cpp" />
+    <ClCompile Include="InputDiceValue.cpp" />
     <ClCompile Include="MoveCardAction.cpp" />
+    <ClCompile Include="NewGameAction.cpp" />
     <ClCompile Include="NormalCard.cpp" />
     <ClCompile Include="OpenGridAction.cpp" />
     <ClCompile Include="Output.cpp" />
@@ -225,7 +227,9 @@
     <ClInclude Include="ExitAction.h" />
     <ClInclude Include="Grid.h" />
     <ClInclude Include="Input.h" />
+    <ClInclude Include="InputDiceValue.h" />
     <ClInclude Include="MoveCardAction.h" />
+    <ClInclude Include="NewGameAction.h" />
     <ClInclude Include="NormalCard.h" />
     <ClInclude Include="OpenGridAction.h" />
     <ClInclude Include="Output.h" />

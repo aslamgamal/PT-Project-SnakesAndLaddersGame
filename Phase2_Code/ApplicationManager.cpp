@@ -10,6 +10,11 @@
 #include "ShuffleCardAction.h"
 #include "SaveGridAction.h"
 #include "OpenGridAction.h"
+#include "InputDiceValue.h"
+#include "ToDesignModeAction.h"
+#include "ToPlayModeAction.h"
+#include "NewGameAction.h"
+#include "ExitAction.h"
 
 
 ///TODO: Add #include for all action types
@@ -93,7 +98,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case TO_PLAY_MODE:
-		pOutput->CreatePlayModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
+		pAct = new ToPlayModeAction(this); // temporary till you made its action class (CHANGE THIS LATTER)
 		break;
 
 	case ROLL_DICE:
@@ -102,14 +107,17 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 
 	case TO_DESIGN_MODE:
-		pOutput->CreateDesignModeToolBar(); // temporary till you made its action class (CHANGE THIS LATTER)
+		pAct = new ToDesignModeAction(this); // temporary till you made its action class (CHANGE THIS LATTER)
 		break;
 
-		
 
+	case INPUT_DICE:
+		pAct = new InputDiceValue(this);
+		break;
+	case NEW_GAME: 
+		pAct = new NewGameAction(this);
+		break;
 		///TODO: Add a case for EACH Action type in the Design mode or Play mode
-
-
 
 	case STATUS:	// a click on the status bar ==> no action
 		return;
