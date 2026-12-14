@@ -85,15 +85,12 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 	}
 }
 
-void Card_MOV::Save(ofstream& OutFile)
+void Card_MOV::save(ofstream& fout)
 {
-	SaveCommon(OutFile);
-	OutFile << " " << (forward ? "forward" : "backward") << endl;
+	
 }
 
-void Card_MOV::Load(ifstream& InFile)
+void Card_MOV::load(ifstream& fin)
 {
-	string direction;
-	InFile >> direction;
-	SetDirection(direction);
+	
 }
