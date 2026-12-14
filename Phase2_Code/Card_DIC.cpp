@@ -54,15 +54,12 @@ void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 		pPlayer->SetSkipNextRoll(true);
 }
 
-void Card_DIC::Save(ofstream& OutFile)
+void Card_DIC::save(ofstream& fout)
 {
-	SaveCommon(OutFile);
-	OutFile << " " << (giveExtraRoll ? "extra" : "skip") << endl;
+
 }
 
-void Card_DIC::Load(ifstream& InFile)
+void Card_DIC::load(ifstream& fin)
 {
-	string action;
-	InFile >> action;
-	SetAction(action);
+	
 }
