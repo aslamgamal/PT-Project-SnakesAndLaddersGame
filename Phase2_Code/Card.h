@@ -32,7 +32,6 @@ public:
 	virtual void ReadCardInputs(Grid * pGrid);   // It reads the "design-mode" parameters specific for each Card Type
 	                                             // It is a virtual function (implementation depends on Card Type)
 
-	virtual bool IsValidPlacement(Grid* pGrid);
 	virtual bool IsValidPlacement(Grid* pGrid) const; //Added By Mostafa
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer) = 0;  // Applys the effect/action of the card on the passed Player in "play-mode"
