@@ -43,6 +43,17 @@ int Player::GetLives() const
 	return lives;
 }
 
+void Player::TakeDamage(Grid*pGrid,int d)
+{
+	if (lives == 0) {
+		return;
+	}
+	health -= d;
+	if (health <= 0) {
+		Kill(pGrid);
+	}
+}
+
 // ====== Drawing Functions ======
 
 void Player::Draw(Output* pOutput) const

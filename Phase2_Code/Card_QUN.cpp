@@ -98,6 +98,21 @@ void Card_QUN::Range(Grid* pGrid, bool highlighted)
 	pGrid->ReDrawAllPlayers();
 }
 
+Card* Card_QUN::copy() const
+{
+	return new Card_QUN(*this);
+
+}
+
+void Card_QUN::save(ofstream& fout)
+{
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
+}
+
+void Card_QUN::load(istream& fin)
+{
+}
+
 Card_QUN::~Card_QUN()
 {
 }

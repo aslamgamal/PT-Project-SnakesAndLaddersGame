@@ -30,6 +30,20 @@ void Card_ROK::Range(Grid* pGrid, bool highlighted)
 	pGrid->ReDrawAllPlayers();
 }
 
+Card* Card_ROK::copy() const
+{
+	return new Card_ROK(*this);
+}
+
+void Card_ROK::save(ofstream& fout)
+{
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
+}
+
+void Card_ROK::load(istream& fin)
+{
+}
+
 Card_ROK::~Card_ROK()
 {
 }

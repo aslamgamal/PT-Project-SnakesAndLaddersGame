@@ -14,6 +14,21 @@ void Card_NYT::Range(Grid* pGrid, bool highlighted)
 
 }
 
+Card* Card_NYT::copy() const
+{
+	return new Card_NYT(*this);
+
+}
+
+void Card_NYT::save(ofstream& fout)
+{
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
+}
+
+void Card_NYT::load(istream& fin)
+{
+}
+
 Card_NYT::~Card_NYT()
 {
 }

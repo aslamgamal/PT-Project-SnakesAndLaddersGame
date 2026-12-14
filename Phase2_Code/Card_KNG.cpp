@@ -3,6 +3,7 @@
 Card_KNG::Card_KNG(const CellPosition& pos):ChessCard(pos)
 {
 	cardCode = "KNG";
+	count = 0;
 }
 
 void Card_KNG::Range(Grid*pGrid,bool highlighted)
@@ -34,6 +35,26 @@ void Card_KNG::Killplayers(Grid* pGrid)
 			}
 		}
 	}
+}
+void Card_KNG::increasecount()
+{
+	count++;
+}
+int Card_KNG::getcount()
+{
+	return count;
+}
+Card* Card_KNG::copy() const
+{
+	return new Card_KNG(*this);
+}
+void Card_KNG::save(ofstream& fout)
+{
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
+}
+void Card_KNG::load(istream& fin)
+{
+
 }
 void Card_KNG::Apply(Grid* pGrid, Player* pPlayer) {
 	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ">. Click to continue ...");
