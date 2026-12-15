@@ -55,6 +55,11 @@ void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 		pPlayer->SetSkipNextRoll(true);
 }
 
+Card* Card_DIC::copy() const
+{
+	return new Card_DIC(*this);
+}
+
 void Card_DIC::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " <<giveExtraRoll << endl;

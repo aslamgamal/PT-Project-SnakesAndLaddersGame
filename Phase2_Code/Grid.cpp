@@ -176,15 +176,9 @@ void Grid::AdvanceCurrentPlayer()
 	for (int i = 0; i < MaxPlayerCount; i++)
 	{
 		currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
-		Player* p = playerList[currPlayerNumber];
-		if (p->GetLives() <= 0) 
-			continue;                                   
-		if (p->HasSkipNextRoll()) 
-		{ 
-			p->SetSkipNextRoll(false); 
-			continue; 
-		}  
-		return;
+
+		if (playerList[currPlayerNumber]->GetLives() > 0)   
+			return;
 	}
 }
 

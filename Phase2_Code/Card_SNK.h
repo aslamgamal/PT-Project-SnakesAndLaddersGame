@@ -17,13 +17,15 @@ public:
 
 	virtual bool Canbeadded(Grid* pGrid);
 
-	void SetRows(int rows); // A setter for the number of rows for any validations
+	bool SetRows(int rows); // A setter for the number of rows for any validations
 
 	virtual bool IsValidPlacement(Grid* pGrid) const; // The snake cannot be in the first grid row
 
 	virtual void ReadCardInputs(Grid* pGrid); // Reads the card input: "rows" (in "design-mode")
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Moves the player down the number of "rows"
+
+	Card* copy() const;
 
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);

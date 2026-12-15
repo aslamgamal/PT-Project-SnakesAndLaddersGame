@@ -51,6 +51,11 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
 	pGrid->UpdatePlayerCell(pPlayer, destination);
 }
 
+Card* Card_CEL::copy() const
+{
+	return new Card_CEL(*this);
+}
+
 void Card_CEL::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << destination.GetCellNum() << endl;

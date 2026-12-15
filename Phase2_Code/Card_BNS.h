@@ -21,6 +21,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Adds the bonus to the player
 
+	Card* copy() const;
+
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);
 

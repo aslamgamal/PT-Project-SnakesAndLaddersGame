@@ -85,6 +85,11 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 	}
 }
 
+Card* Card_MOV::copy() const
+{
+	return new Card_MOV(*this);
+}
+
 void Card_MOV::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << forward << endl;

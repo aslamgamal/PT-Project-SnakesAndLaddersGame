@@ -21,6 +21,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Moves the player to the next/previous card
 
+	Card* copy() const;
+
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);
 

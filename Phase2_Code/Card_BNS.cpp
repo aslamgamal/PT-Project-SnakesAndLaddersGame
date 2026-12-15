@@ -80,6 +80,11 @@ void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 		pPlayer->SetHealth(pPlayer->GetHealth() + amount);
 }
 
+Card* Card_BNS::copy() const
+{
+	return new Card_BNS(*this);
+}
+
 void Card_BNS::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << addLives <<" "<< amount<< endl;

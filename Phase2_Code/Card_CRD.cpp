@@ -67,6 +67,11 @@ void Card_CRD::Apply(Grid* pGrid, Player* pPlayer)
 		pTarget->Apply(pGrid, pPlayer);
 }
 
+Card* Card_CRD::copy() const
+{
+	return new Card_CRD(*this);
+}
+
 void Card_CRD::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << goNext << endl;

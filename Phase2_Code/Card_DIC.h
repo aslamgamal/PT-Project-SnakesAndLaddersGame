@@ -24,6 +24,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Gives an extra roll or makes the player skip his next roll
 
+	Card* copy() const;
+
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);
 

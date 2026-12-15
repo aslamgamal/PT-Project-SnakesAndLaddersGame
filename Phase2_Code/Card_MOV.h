@@ -21,6 +21,8 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Moves the player by the number he just rolled
 
+	Card* copy() const;
+
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);
 
