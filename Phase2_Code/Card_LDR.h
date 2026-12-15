@@ -16,7 +16,7 @@ public:
 
 	virtual bool Canbeadded(Grid* pGrid);
 
-	void SetRows(int rows); // A setter for the number of rows for any validations
+	bool SetRows(int rows); // A setter for the number of rows for any validations
 
 	virtual void ReadCardInputs(Grid * pGrid); // Reads the card inputs of Card_LDR which is: "rows", which should be read in "design-mode"
 
