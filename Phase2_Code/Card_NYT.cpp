@@ -37,6 +37,7 @@ void Card_NYT::Apply(Grid* pGrid, Player* pPlayer)
 			pGrid->Givebonus(clicked, extralife);
 		}
 	}
+	pGrid->GetOutput()->ClearStatusBar();
 	Range(pGrid, false);
 }
 
@@ -56,8 +57,14 @@ void Card_NYT::SetRangearr(CellPosition range[8])
 	CellPosition upper_l(v - shortstep, h - longstep);
 	CellPosition down_r(v + shortstep, h + longstep);
 	CellPosition down_l(v + shortstep, h - longstep);
-	CellPosition range1[8] = {right_u ,right_d,left_u,left_d ,upper_r ,upper_l, down_r,down_l};
-	range = range1;
+	range[0] = right_u;
+	range[1] = right_d;
+	range[2] = left_u;
+	range[3] = left_d;
+	range[4] = upper_r;
+	range[5] = upper_l;
+	range[6] = down_r;
+	range[7] = down_l;
 }
 
 void Card_NYT::Range(Grid* pGrid, bool highlighted)

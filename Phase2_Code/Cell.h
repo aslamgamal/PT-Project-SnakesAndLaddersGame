@@ -35,5 +35,7 @@ public:
 	void Draw(Output* pOutput) const;	// Draws the Cell either has Card or No Card 
 	
 	void highlight(bool h);// Omar made it
+
+	~Cell();
 };
 

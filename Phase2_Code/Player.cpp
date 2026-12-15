@@ -187,13 +187,7 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	//    Using the appropriate function of CellPosition class
 	CellPosition position = pCell->GetCellPosition(); 
 	int m = position.GetCellNumFromPosition(position) + diceNumber;
-	if (m > 100)
-		return;
-	if (m == 100)
-	{
-		pGrid->SetEndGame(true);
-		return;
-	}
+	
 	CellPosition next = position.GetCellPositionFromNum(m);
 	
 	Player* pp = pGrid->GetExistingPlayer();
@@ -214,7 +208,13 @@ void Player::Move(Grid * pGrid, int diceNumber)
 		DestCard->Apply(pGrid, this);
 	}
 	// 6- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
-	
+	if (m > 100)
+		return;
+	if (m == 100)
+	{
+		pGrid->SetEndGame(true);
+		return;
+	}
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 }

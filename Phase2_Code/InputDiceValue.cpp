@@ -37,7 +37,11 @@ void InputDiceValue::Execute()
 		 return;
 	p->Move(pGrid, InVal);
 	pGrid->AdvanceCurrentPlayer();
-	
+	Player* pp = pGrid->GetCurrentPlayer();
+	if (pp->HasExtraRoll())
+		pp->SetExtraRoll(pp->GetJustRolledDiceNum());
+	if (pp->HasSkipNextRoll())
+		pp->SetSkipNextRoll(pGrid->GetCurrentPlayer());
 }
 
 InputDiceValue::~InputDiceValue()

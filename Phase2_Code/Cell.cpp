@@ -62,4 +62,8 @@ void Cell::highlight(bool h)
 	highlighted = h;
 }
 
+Cell::~Cell()
+{
+}
+
 
