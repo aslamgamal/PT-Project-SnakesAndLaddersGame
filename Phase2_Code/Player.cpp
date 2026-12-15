@@ -139,19 +139,13 @@ void Player::ClearDrawing(Output* pOutput) const
 
 // ====== Game Functions ======
 
-bool Player::Kill(Player* p)
-{
-	if (lives <= 0)
-		return false;
-	p->lives --;
-	p->health = 100;
-	return true;
-}
-
 void Player::Kill(Grid* pGrid)
 {
-	if (Kill(this))
-		pGrid->UpdatePlayerCell(this, CellPosition(1));
+	if (lives <= 0)
+		return;
+	this->lives--;
+	this->health = 100;
+	pGrid->UpdatePlayerCell(this, CellPosition(1));
 }
 void Player::Move(Grid * pGrid, int diceNumber)
 {
@@ -165,15 +159,22 @@ void Player::Move(Grid * pGrid, int diceNumber)
 	justRolledDiceNum = diceNumber;
 	// 2- Get the player current cell position, say "position", and add to it the diceNumber to update it with the new position
 	//    Using the appropriate function of CellPosition class
-	Player* p = pGrid->GetCurrentPlayer();
-	Cell* c = p->GetCell();
-	CellPosition position = c->GetCellPosition();
+	CellPosition position = pCell->GetCellPosition(); 
 	int m = position.GetCellNumFromPosition(position) + diceNumber;
+	if (m > 100)
+		return;
+	if (m == 100)
+	{
+		pGrid->SetEndGame(true);
+		return;
+	}
 	CellPosition next = position.GetCellPositionFromNum(m);
-	Cell cc(next);
+	
+	Player* pp = pGrid->GetExistingPlayer()
+
 	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
-	pGrid->UpdatePlayerCell(p, next);
+	pGrid->UpdatePlayerCell(this, next);
 	// 4- If the destination cell of the move contains another existing player, kill the existing player (Collision Rule)
 	if (pGrid->isExistingPlayer(&cc))
 	{
