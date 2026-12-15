@@ -27,7 +27,7 @@ void RollDiceAction::Execute()
 
 	if (pGrid->GetEndGame())
 	{
-		pOut->PrintMessage("Game Over! Winner is player: " + pGrid->GetCurrentPlayer()->GetPlayerNum());
+		pOut->PrintMessage("Game Over! Winner is player: " + to_string(pGrid->GetCurrentPlayer()->GetPlayerNum()));
 		return;
 	}
 	
@@ -36,14 +36,16 @@ void RollDiceAction::Execute()
 	// 2- Generate a random number from 1 to 6 --> This step is done for you
 	srand((int)time(NULL)); // time is for different seed each run
 	int diceNumber = 1 + rand() % 6; // from 1 to 6 --> should change seed
-
+	pOut->PrintMessage("You just rolled "+ to_string(diceNumber));
 	// 3- Get the "current" player from pGrid
 	Player* p = pGrid->GetCurrentPlayer();
 	// 4- Move the currentPlayer using function Move of class player
 	p->Move(pGrid, diceNumber);
 	// 5- Advance the current player number of pGrid
-	pGrid->AdvanceCurrentPlayer();
-
+	if (p->HasExtraRoll())
+		p->SetExtraRoll(false);          
+	else
+		pGrid->AdvanceCurrentPlayer();
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 }

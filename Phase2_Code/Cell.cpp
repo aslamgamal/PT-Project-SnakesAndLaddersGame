@@ -64,6 +64,5 @@ void Cell::highlight(bool h)
 
 Cell::~Cell()
 {
+	delete pCard;
 }
-
-

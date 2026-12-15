@@ -99,6 +99,7 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		pAct = new OpenGridAction(this);
 		break;
 	case EXIT:
+		pAct = new ExitAction(this);
 		break;
 
 	case TO_PLAY_MODE:

@@ -173,7 +173,19 @@ bool Grid::GetEndGame() const
 
 void Grid::AdvanceCurrentPlayer()
 {
-	currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount; // this generates value from 0 to MaxPlayerCount - 1 (0 to 3)
+	for (int i = 0; i < MaxPlayerCount; i++)
+	{
+		currPlayerNumber = (currPlayerNumber + 1) % MaxPlayerCount;
+		Player* p = playerList[currPlayerNumber];
+		if (p->GetLives() <= 0) 
+			continue;                                   
+		if (p->HasSkipNextRoll()) 
+		{ 
+			p->SetSkipNextRoll(false); 
+			continue; 
+		}  
+		return;
+	}
 }
 
 // ========= Other Getters =========
