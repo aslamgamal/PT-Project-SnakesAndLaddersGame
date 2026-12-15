@@ -252,6 +252,25 @@ int Grid::Countcardswithcode(string code)
 	return count;
 }
 
+bool Grid::Isplayeratcell(CellPosition pos)
+{
+	for (int i = 0;i < MaxPlayerCount;i++) {
+		if (playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum()) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void Grid::Givebonus(CellPosition pos,bool extralife)
+{
+	for (int i = 0;i < MaxPlayerCount;i++) {
+		if (playerList[i]->GetCell()->GetCellPosition().GetCellNum() == pos.GetCellNum()) {
+			playerList[i]->Receivebonus(extralife);
+		}
+	}
+}
+
 void Grid::UpdateInterface() const
 {
 	if (UI.InterfaceMode == MODE_DESIGN)
