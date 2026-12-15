@@ -139,19 +139,13 @@ void Player::ClearDrawing(Output* pOutput) const
 
 // ====== Game Functions ======
 
-bool Player::Kill(Player* p)
-{
-	if (lives <= 0)
-		return false;
-	p->lives --;
-	p->health = 100;
-	return true;
-}
-
 void Player::Kill(Grid* pGrid)
 {
-	if (Kill(this))
-		pGrid->UpdatePlayerCell(this, CellPosition(1));
+	if (lives <= 0)
+		return;
+	this->lives--;
+	this->health = 100;
+	pGrid->UpdatePlayerCell(this, CellPosition(1));
 }
 void Player::Move(Grid * pGrid, int diceNumber)
 {
@@ -160,39 +154,42 @@ void Player::Move(Grid * pGrid, int diceNumber)
 
 
 	// == Here are some guideline steps (numbered below) to implement this function ==
-	
+	if (lives <= 0)
+		return;
 	// 1- Set the justRolledDiceNum with the passed diceNumber, this data is used in some cards
 	justRolledDiceNum = diceNumber;
 	// 2- Get the player current cell position, say "position", and add to it the diceNumber to update it with the new position
 	//    Using the appropriate function of CellPosition class
-	Player* p = pGrid->GetCurrentPlayer();
-	Cell* c = p->GetCell();
-	CellPosition position = c->GetCellPosition();
+	CellPosition position = pCell->GetCellPosition(); 
 	int m = position.GetCellNumFromPosition(position) + diceNumber;
+	if (m > 100)
+		return;
+	if (m == 100)
+	{
+		pGrid->SetEndGame(true);
+		return;
+	}
 	CellPosition next = position.GetCellPositionFromNum(m);
-	Cell cc(next);
+	
+	Player* pp = pGrid->GetExistingPlayer();
+
 	// 3- Use pGrid->UpdatePlayerCell() func to Update player's cell POINTER (pCell) with the cell in the passed "position" (the updated one)
 	//    the importance of this function is that it Updates the pCell pointer of the player and Draws it in the new position
-	pGrid->UpdatePlayerCell(p, next);
+	pGrid->UpdatePlayerCell(this, next);
 	// 4- If the destination cell of the move contains another existing player, kill the existing player (Collision Rule)
-	if (pGrid->isExistingPlayer(&cc))
+	if (pGrid->isExistingPlayer(pCell))
 	{
 		Player* pp = pGrid->GetExistingPlayer();
 		pp->Kill(pGrid);
 	}
 	// 5- Apply() the card of the reached destination cell (if any)
-	if (c->GetCard() != NULL)
+	Card* DestCard = pCell->GetCard();
+	if (DestCard != NULL)
 	{
-		Card* k = c->GetCard();
-		k->Apply(pGrid, p);
+		DestCard->Apply(pGrid, this);
 	}
 	// 6- Check if the player reached the end cell of the whole game, and if yes, Set end game with true: pGrid->SetEndGame(true)
-
-	if (m>99)
-	{
-		pGrid->SetEndGame(true);
-	}
-
+	
 	// NOTE: the above guidelines are the main ones but not a complete set (You may need to add more steps).
 
 }
