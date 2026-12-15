@@ -68,6 +68,8 @@ public:
 	void SetCellHighlighted(CellPosition pos, bool highlighted);
 	void ReDrawAllPlayers();
 	int Countcardswithcode(string code);
+	bool Isplayeratcell(CellPosition pos);
+	void Givebonus(CellPosition pos,bool extralife);
 
 	///TODO: add any needed setter/getter "EXCEPT" ANY setters or getters of "cellList" or "playerList" (Forbidden for class Responsibilities)
 	

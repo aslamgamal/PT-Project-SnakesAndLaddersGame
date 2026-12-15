@@ -57,6 +57,26 @@ void Player::SendToStart(Grid* pGrid)
 	pGrid->UpdatePlayerCell(this, CellPosition(1));
 }
 
+void Player::Receivebonus(bool extralife)
+{
+	if (lives <= 0) {
+		return;
+	}
+	if (extralife) {
+		lives++;
+		if (lives > 3) {
+			lives = 3;
+		}
+	}
+	else {
+		health = health + health * 25 / 100;
+		if (health > 100) {
+			health = 100;
+		}
+	}
+	
+}
+
 void Player::SetHealth(int health)
 {
 	// health is always between 0 and 100
