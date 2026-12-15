@@ -56,7 +56,8 @@ void Card_NYT::SetRangearr(CellPosition range[8])
 	CellPosition upper_l(v - shortstep, h - longstep);
 	CellPosition down_r(v + shortstep, h + longstep);
 	CellPosition down_l(v + shortstep, h - longstep);
-	CellPosition range[r] = { right_u ,right_d,left_u,left_d ,upper_r ,upper_l, down_r,down_l };
+	CellPosition range1[8] = {right_u ,right_d,left_u,left_d ,upper_r ,upper_l, down_r,down_l};
+	range = range1;
 }
 
 void Card_NYT::Range(Grid* pGrid, bool highlighted)
