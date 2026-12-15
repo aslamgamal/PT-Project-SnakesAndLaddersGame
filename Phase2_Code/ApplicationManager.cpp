@@ -8,6 +8,7 @@
 #include "PasteCardAction.h"
 #include "MoveCardAction.h"
 #include "ShuffleCardAction.h"
+#include "DeleteCardAction.h"
 #include "SaveGridAction.h"
 #include "OpenGridAction.h"
 #include "InputDiceValue.h"
@@ -87,6 +88,9 @@ void ApplicationManager::ExecuteAction(ActionType ActType)
 		break;
 	case SHUFFLE_CARD:
 		pAct = new ShuffleCardAction(this);
+		break;
+	case DELETE_CARD:
+		pAct = new DeleteCardAction(this);
 		break;
 	case SAVE_GRID:
 		pAct = new SaveGridAction(this);
