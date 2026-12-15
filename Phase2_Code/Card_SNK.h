@@ -17,7 +17,7 @@ public:
 
 	virtual bool Canbeadded(Grid* pGrid);
 
-	void SetRows(int rows); // A setter for the number of rows for any validations
+	bool SetRows(int rows); // A setter for the number of rows for any validations
 
 	virtual bool IsValidPlacement(Grid* pGrid) const; // The snake cannot be in the first grid row
 
