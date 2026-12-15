@@ -110,7 +110,8 @@ bool Card_NYT::AnyPlayerInRange(Grid* pGrid)
 int Card_NYT::Readbonustype(Grid* pGrid)
 {
 	int type = 0;
-	while (type != 1 || type != 2) {
+	while (type != 1 && type != 2) 
+	{
 		pGrid->GetOutput()->PrintMessage("Enter 1 for an extra life or 2 for +25% health");
 		type = pGrid->GetInput()->GetInteger(pGrid->GetOutput());
 	}
