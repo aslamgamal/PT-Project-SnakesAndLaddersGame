@@ -1,14 +1,18 @@
 #include "Card_LDR.h"
-
+#include "CellPosition.h"
+#include "Grid.h"
 Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell position of the card
 {
 	cardCode = "LDR"; // set the inherited cardCode data member
 	rows = 1;
 }
 
+
+
 bool Card_LDR::Canbeadded(Grid* pGrid)
 {
-	// A ladder goes up, so it cannot start on the top row (vCell 0)
+	if (position.GetCellNum() == 1 || position.GetCellNum() == 99)
+		return false;
 	return position.IsValidCell() && position.VCell() != 0;
 }
 
@@ -50,7 +54,15 @@ void Card_LDR::ReadCardInputs(Grid * pGrid)
 	
 	pOutput->PrintMessage("New Card_LDR: Enter its number of rows ...");
 	int r = pInput->GetInteger(pOutput);
+	rr = r;
+	CellPosition pos = GetPosition();
+	if (pos.VCell() >= r)
+	{
+		flag = false;
+		return;
+	}
 	SetRows(r); // Use the setter to perform the validations
+	flag = true;
 
 	// [ Note ]:
 	// In Card_LDR, the only card input of Card_LDR is the number of "rows" for the player to move up

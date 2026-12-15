@@ -39,9 +39,27 @@ void PasteCardAction::Execute()
 		return;
 	}
 
+	if (pCard->GetCardCode() == "LDR" && !pCard->Canbeadded(pGrid))
+	{
+		pGrid->PrintErrorMessage("Error: Cannot paste LDR in last row!");
+		return;
+	}
+
+	if (pCard->GetCardCode() == "SNK" && !pCard->Canbeadded(pGrid))
+	{
+		pGrid->PrintErrorMessage("Error: Cannot paste SNK in first row!");
+		return;
+	}
+
 	Card* pCopiedCard = pCard->copy();
 	pCopiedCard->setID(pGrid->getnextcardID());
 	pCopiedCard->SetPosition(pastePosition);
+	
+	if (pastePosition.VCell() < pCard->rr)
+	{
+		pGrid->PrintErrorMessage("Error");
+		return;
+	}
 	bool added = pGrid->AddCardToCell(pCopiedCard);
 	if (!added)
 	{
@@ -53,4 +71,3 @@ void PasteCardAction::Execute()
 PasteCardAction::~PasteCardAction()
 {
 }
-

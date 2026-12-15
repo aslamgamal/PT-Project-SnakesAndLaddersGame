@@ -16,6 +16,12 @@ int Card::getID() const
 	return ID;
 }
 
+bool Card::GetFlag()
+{
+	return flag;
+}
+
+
 bool Card::setID(int id)
 {
 	if (id > 0)

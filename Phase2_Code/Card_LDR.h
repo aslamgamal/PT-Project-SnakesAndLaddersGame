@@ -21,7 +21,7 @@ public:
 	virtual void ReadCardInputs(Grid * pGrid); // Reads the card inputs of Card_LDR which is: "rows", which should be read in "design-mode"
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Applies the effect of Card_LDR on the passed Player in "play-mode"
-	                                                  // by moving him up the number of "rows"
+	                                        // by moving him up the number of "rows"
 	void save(ofstream& fout);
 	void load(istream& fin);
 	Card* copy() const; // omar made it

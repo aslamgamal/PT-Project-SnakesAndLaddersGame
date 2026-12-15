@@ -1,5 +1,5 @@
 #include "AddCardAction.h"
-
+#include "CellPosition.h"
 #include "Input.h"
 #include "Output.h"
 #include "Card_LDR.h"
@@ -101,6 +101,12 @@ void AddCardAction::Execute()
 		if (!pCard->Canbeadded(pGrid)) {
 			pGrid->PrintErrorMessage("Error: the card cannot be added!");
 			delete pCard;
+			return;
+		}
+		CellPosition pos = pCard->GetPosition();
+		if (pos.VCell() < pCard->rr)
+		{
+			pGrid->PrintErrorMessage("Error");
 			return;
 		}
 		bool added = pGrid->AddCardToCell(pCard);
