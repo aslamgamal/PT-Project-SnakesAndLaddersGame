@@ -4,7 +4,7 @@
 class InputDiceValue :
     public Action
 {
-    int InVal;
+    int InVal = 0;
 public:
     InputDiceValue(ApplicationManager* pApp);
     void ReadActionParameters();

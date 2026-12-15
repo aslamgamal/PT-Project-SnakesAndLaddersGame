@@ -20,8 +20,7 @@ void InputDiceValue::ReadActionParameters()
 	if (m < 1 || m > 6) //Validating the input
 	{
 		pGrid->PrintErrorMessage("Invalid dice value! (Interval between 1 and 6)");
-		InVal = 0;
-		return;
+		return;		
 	}
 	InVal = m;
 	pOutput->ClearStatusBar();
@@ -34,8 +33,11 @@ void InputDiceValue::Execute()
 	 if (pGrid->GetEndGame())
 		 return;
 	 Player* p = pGrid->GetCurrentPlayer();
-	 p->Move(pGrid, InVal);
-	 pGrid->AdvanceCurrentPlayer();
+	if(InVal != 0)
+	{
+		p->Move(pGrid, InVal);
+		pGrid->AdvanceCurrentPlayer();
+	}
 }
 
 InputDiceValue::~InputDiceValue()
