@@ -6,6 +6,12 @@ Card_LDR::Card_LDR(const CellPosition & pos) : NormalCard(pos) // set the cell p
 	rows = 1;
 }
 
+bool Card_LDR::Canbeadded(Grid* pGrid)
+{
+	// A ladder goes up, so it cannot start on the top row (vCell 0)
+	return position.IsValidCell() && position.VCell() != 0;
+}
+
 void Card_LDR::save(ofstream& fout)
 {
 	fout << ID << " " << cardCode << " " << position.GetCellNum() << " "<<rows<<endl;
