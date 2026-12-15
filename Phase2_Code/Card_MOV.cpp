@@ -87,10 +87,10 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_MOV::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << forward << endl;
 }
 
-void Card_MOV::load(ifstream& fin)
+void Card_MOV::load(istream& fin)
 {
-	
+	fin >> forward;
 }

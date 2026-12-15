@@ -7,6 +7,12 @@
 #include "Card_QUN.h"
 #include "Card_ROK.h"
 #include "Card_NYT.h"
+#include "Card_BNS.h"
+#include "Card_CEL.h"
+#include "Card_CRD.h"
+#include "Card_DIC.h"
+#include "Card_MOV.h"
+#include "Card_SNK.h"
 AddCardAction::AddCardAction(ApplicationManager *pApp) : Action(pApp)
 {
 	// Initializes the pManager pointer of Action with the passed pointer
@@ -56,7 +62,7 @@ void AddCardAction::Execute()
 	else if (cardCode == "KNG")
 	{
 		pCard = new Card_KNG(cardPosition);
-		
+
 	}
 	else if (cardCode == "ROK")
 		pCard = new Card_ROK(cardPosition);
@@ -64,6 +70,18 @@ void AddCardAction::Execute()
 		pCard = new Card_QUN(cardPosition);
 	else if (cardCode == "NYT")
 		pCard = new Card_NYT(cardPosition);
+	else if (cardCode == "DIC")
+		pCard = new Card_DIC(cardPosition);
+	else if (cardCode == "MOV")
+		pCard = new Card_MOV(cardPosition);
+	else if (cardCode == "SNK")
+		pCard = new Card_SNK(cardPosition);
+	else if (cardCode == "BNS")
+		pCard = new Card_BNS(cardPosition);
+	else if (cardCode == "CEL")
+		pCard = new Card_CEL(cardPosition);
+	else if (cardCode == "CRD")
+		pCard = new Card_CRD(cardPosition);
 	///TODO: Add the remaining else-if-condition cases of other card types
 	// 3- If pCard is correctly set in the if-condition case (i.e. if pCard is pointing to an object -- NOT NULL)
 	if (!pCard)
