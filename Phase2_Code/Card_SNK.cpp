@@ -8,6 +8,12 @@ Card_SNK::Card_SNK(const CellPosition& pos) : NormalCard(pos)
 	rows = 1; // a valid default, in case the entered value is rejected
 }
 
+bool Card_SNK::Canbeadded(Grid* pGrid)
+{
+	// A snake goes down, so it cannot start on the bottom row
+	return position.IsValidCell() && position.VCell() != NumVerticalCells - 1;
+}
+
 Card_SNK::~Card_SNK()
 {
 }
@@ -54,9 +60,10 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_SNK::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << rows << endl;
 }
 
-void Card_SNK::load(ifstream& fin)
+void Card_SNK::load(istream& fin)
 {
+	fin >> rows;
 }

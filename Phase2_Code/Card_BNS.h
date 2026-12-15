@@ -1,5 +1,5 @@
 #pragma once
-#include "../../Phase2_Code/NormalCard.h"
+#include "NormalCard.h"
 // [ Card_BNS ] Summary:
 // Its Apply() Function: gives the player extra lives or extra health.
 // Its Card Inputs: The action (lives or health) and the amount (lives: 0 to 3, health: 0 to 100)

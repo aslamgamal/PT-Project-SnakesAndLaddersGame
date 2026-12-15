@@ -24,7 +24,7 @@ Grid::Grid(Input * pInput, Output * pOutput) : pInput(pInput), pOutput(pOutput) 
 
 	// Initialize currPlayerNumber with 0 (first player)
 	currPlayerNumber = 0; // start with the first player
-
+	ExistingPlayer = NULL;
 	// Initialize clipboard with NULL
 	clipboard = NULL;
 
@@ -321,9 +321,12 @@ void Grid::PrintErrorMessage(string msg)
 
 bool Grid::isExistingPlayer(Cell* c)
 {
-	for (int i = 0; i < currPlayerNumber; i++)
+	for (int i = 0; i < MaxPlayerCount; i++)
 	{
-		if (c == playerList[i]->GetCell())
+		if (i == currPlayerNumber)     
+			continue;
+
+		if (playerList[i]->GetCell() == c)
 		{
 			ExistingPlayer = playerList[i];
 			return true;

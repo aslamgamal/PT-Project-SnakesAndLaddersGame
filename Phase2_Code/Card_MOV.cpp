@@ -46,7 +46,7 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 	string directionText = forward ? "forward" : "backward";
 	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ", Direction=" + directionText + ">" + ". Click to continue ...");
 
-	int dice = pPlayer->GetjustRolledDiceNum();
+	int dice = pPlayer->GetJustRolledDiceNum();
 	if (dice <= 0)
 		return; // no valid roll: nothing to repeat (also prevents applying this same card again forever)
 
@@ -87,10 +87,10 @@ void Card_MOV::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_MOV::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << forward << endl;
 }
 
-void Card_MOV::load(ifstream& fin)
+void Card_MOV::load(istream& fin)
 {
-	
+	fin >> forward;
 }

@@ -1,5 +1,7 @@
 #include "Card_BNS.h"
-
+#include "Card_BNS.h"
+#include <iostream>
+using namespace std;
 static const int MaxBonusLives = 3;    // lives bonus range: 0 to 3
 static const int MaxBonusHealth = 100; // health bonus range: 0 to 100
 
@@ -80,10 +82,11 @@ void Card_BNS::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_BNS::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << addLives <<" "<< amount<< endl;
 }
 
-void Card_BNS::load(ifstream& fin)
+void Card_BNS::load(istream& fin)
 {
-
+	fin >> addLives >> amount;
 }
+
