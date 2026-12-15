@@ -1,4 +1,5 @@
 #include "Card_DIC.h"
+#include "Card_DIC.h"
 #include "CellPosition.h"
 #include "NormalCard.h"
 
@@ -56,10 +57,11 @@ void Card_DIC::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_DIC::save(ofstream& fout)
 {
-
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " <<giveExtraRoll << endl;
 }
 
-void Card_DIC::load(ifstream& fin)
+void Card_DIC::load(istream& fin)
 {
-	
+	fin >> giveExtraRoll;
 }
+

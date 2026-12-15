@@ -6,6 +6,12 @@
 #include "Card_QUN.h"
 #include "Card_ROK.h"
 #include "Card_NYT.h"
+#include "Card_BNS.h"
+#include "Card_CEL.h"
+#include "Card_CRD.h"
+#include "Card_DIC.h"
+#include "Card_MOV.h"
+#include "Card_SNK.h"
 #include <istream>
 OpenGridAction::OpenGridAction(ApplicationManager* pApp):Action(pApp)
 {
@@ -136,7 +142,126 @@ void OpenGridAction::Execute()
 					return;
 				}
 			}
+			else if (cardcode == "CRD")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_CRD(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
 
+			else if (cardcode == "BNS")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_BNS(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
+			else if (cardcode == "SNK")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_SNK(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
+			else if (cardcode == "MOV")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_MOV(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
+			else if (cardcode == "CRD")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_KNG(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
+			else if (cardcode == "CEL")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_CEL(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
+			else if (cardcode == "DIC")
+		{
+			if (id > nextid)
+				nextid = id;
+			CellPosition pos(cellnum);
+			Card* openedcard = new Card_DIC(pos);
+			openedcard->setID(id);
+			openedcard->load(fin);
+			pGrid->setnextcardID(nextid + 1);
+			bool added = pGrid->AddCardToCell(openedcard);
+			if (!added)
+			{
+				pGrid->PrintErrorMessage("Error: the cards can not be added.");
+				delete openedcard;
+				return;
+			}
+		}
 	}
 	fin.close();
 }

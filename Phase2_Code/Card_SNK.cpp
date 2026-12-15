@@ -54,9 +54,10 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_SNK::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << rows << endl;
 }
 
-void Card_SNK::load(ifstream& fin)
+void Card_SNK::load(istream& fin)
 {
+	fin >> rows;
 }

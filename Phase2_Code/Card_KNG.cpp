@@ -52,11 +52,10 @@ Card* Card_KNG::copy() const
 }
 void Card_KNG::save(ofstream& fout)
 {
-	fout << ID << " " << cardCode << " " << position.GetCellNum() << endl;
+	fout << ID << " " << cardCode << " " << position.GetCellNum()<< endl;
 }
 void Card_KNG::load(istream& fin)
 {
-
 }
 void Card_KNG::Apply(Grid* pGrid, Player* pPlayer) {
 	pGrid->PrintErrorMessage("You have reached a card: <" + cardCode + ">. Click to continue ...");

@@ -1,4 +1,5 @@
 #include "Card_CRD.h"
+#include "Card_CRD.h"
 #include "CellPosition.h"
 #include "NormalCard.h"
 
@@ -68,10 +69,10 @@ void Card_CRD::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_CRD::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << goNext << endl;
 }
 
-void Card_CRD::load(ifstream& fin)
+void Card_CRD::load(istream& fin)
 {
-
+	fin >> goNext;
 }

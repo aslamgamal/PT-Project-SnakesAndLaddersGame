@@ -53,10 +53,12 @@ void Card_CEL::Apply(Grid* pGrid, Player* pPlayer)
 
 void Card_CEL::save(ofstream& fout)
 {
-	
+	fout << ID << " " << cardCode << " " << position.GetCellNum() << " " << destination.GetCellNum() << endl;
 }
 
-void Card_CEL::load(ifstream& fin)
+void Card_CEL::load(istream& fin)
 {
-	
+	int x;
+	fin >> x;
+	destination = CellPosition(x);
 }
