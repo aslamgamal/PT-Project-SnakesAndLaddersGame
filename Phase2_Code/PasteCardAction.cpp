@@ -32,6 +32,13 @@ void PasteCardAction::Execute()
 		pGrid->PrintErrorMessage("Error: The position clicked is invalid.");
 		return;
 	}
+
+	if(pCard->GetCardCode() == "KNG" && !pCard->Canbeadded(pGrid))
+	{
+		pGrid->PrintErrorMessage("Error: Cannot paste KNG!");
+		return;
+	}
+
 	Card* pCopiedCard = pCard->copy();
 	pCopiedCard->setID(pGrid->getnextcardID());
 	pCopiedCard->SetPosition(pastePosition);
