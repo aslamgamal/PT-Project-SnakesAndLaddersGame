@@ -225,6 +225,8 @@ void Player::Reset(Grid* pGrid)
 	lives = 3;                  
 	health = 100;
 	justRolledDiceNum = 0;
+	extraRoll = false;
+	skipNextRoll = false;
 }
 
 void Player::AppendPlayerInfo(string & playersInfo) const

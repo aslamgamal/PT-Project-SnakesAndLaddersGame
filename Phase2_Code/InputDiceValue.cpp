@@ -30,22 +30,23 @@ void InputDiceValue::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
 	Output* pOut = pManager->GetGrid()->GetOutput();
+	if (pGrid->GetEndGame())
+		return;
 	 ReadActionParameters();
-	 if (pGrid->GetEndGame())
-	 {
-		 pOut->PrintMessage("Game Over! Winner is player: " + to_string(pGrid->GetCurrentPlayer()->GetPlayerNum()));
-		 return;
-	 }
-	 Player* p = pGrid->GetCurrentPlayer();
 	 if (InVal < 0)
 		 return;
+	Player* p = pGrid->GetCurrentPlayer(); 
 	p->Move(pGrid, InVal);
 	pGrid->AdvanceCurrentPlayer();
-	Player* pp = pGrid->GetCurrentPlayer();
-	if (pp->HasExtraRoll())
-		pp->SetExtraRoll(pp->GetJustRolledDiceNum());
-	if (pp->HasSkipNextRoll())
-		pp->SetSkipNextRoll(pGrid->GetCurrentPlayer());
+	if (pGrid->GetEndGame())
+	{
+		pOut->PrintMessage("Game Over! Winner is player: " + to_string(pGrid->GetCurrentPlayer()->GetPlayerNum()));
+		return;
+	}
+	if (p->HasExtraRoll())
+		p->SetExtraRoll(false); 
+	else
+		pGrid->AdvanceCurrentPlayer();
 }
 
 InputDiceValue::~InputDiceValue()
