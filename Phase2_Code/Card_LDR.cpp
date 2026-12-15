@@ -10,15 +10,14 @@ bool Card_LDR::Canbeadded(Grid* pGrid)
 {
 	if (position.GetCellNum() == 1 || position.GetCellNum() == 99)
 		return false;
-	CellPosition pos = GetPosition();
-
-	if (pos.VCell() <rr)
-	{
-		pGrid->PrintErrorMessage("Error");
-		return false;
-	}
 	// A ladder goes up, so it cannot start on the top row (vCell 0)
 	return position.IsValidCell() && position.VCell() != 0;
+}
+
+void Card_LDR::changerows()
+{
+	if (position.VCell() < rows)
+		rows = position.VCell();
 }
 
 void Card_LDR::save(ofstream& fout)

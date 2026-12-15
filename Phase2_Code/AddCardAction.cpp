@@ -103,13 +103,11 @@ void AddCardAction::Execute()
 			delete pCard;
 			return;
 		}
-		CellPosition pos = pCard->GetPosition();
-		if (pos.VCell() < pCard->rr && pCard->GetCardCode() == "LDR")
-		{
-			pGrid->PrintErrorMessage("Error");
-			return;
-		}
 		bool added = pGrid->AddCardToCell(pCard);
+		if (added)
+		{
+			pCard->changerows();
+		}
 		Output* pOutput = pManager->GetGrid()->GetOutput();
 		pOutput->ClearStatusBar();
 		

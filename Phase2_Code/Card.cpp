@@ -64,7 +64,9 @@ bool Card::Canbeadded(Grid* pGrid)
 	
 	return true;
 }
-
+void Card::changerows()
+{
+}
 bool Card::SetPosition(CellPosition& pos)
 {
 	if(!pos.IsValidCell())

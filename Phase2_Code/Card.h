@@ -34,7 +34,7 @@ public:
 	                                             // It is a virtual function (implementation depends on Card Type)
 	virtual bool Canbeadded(Grid* pGrid);
 	virtual void Apply(Grid* pGrid, Player* pPlayer) = 0;  // Applys the effect/action of the card on the passed Player in "play-mode"
-	                                                       // For example, applying a ladder card is by moving player up, and so on
+	virtual void changerows();                                              // For example, applying a ladder card is by moving player up, and so on
 														   // It is a virtual function (implementation depends on Card Type)
 
 	// The following functions are examples of what should be supported by the Card class

@@ -24,7 +24,7 @@ public:
 	virtual void ReadCardInputs(Grid* pGrid); // Reads the card input: "rows" (in "design-mode")
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Moves the player down the number of "rows"
-
+	void changerows();
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);
 

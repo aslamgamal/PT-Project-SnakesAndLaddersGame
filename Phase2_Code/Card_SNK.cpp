@@ -11,7 +11,9 @@ Card_SNK::Card_SNK(const CellPosition& pos) : NormalCard(pos)
 bool Card_SNK::Canbeadded(Grid* pGrid)
 {
 	// A snake goes down, so it cannot start on the bottom row
-	return position.IsValidCell() && position.VCell() != NumVerticalCells - 1;
+	if (position.GetCellNum() == 1 || position.GetCellNum() == 99)
+		return false;
+	return position.IsValidCell() && position.VCell() != 8;
 }
 
 Card_SNK::~Card_SNK()
@@ -57,6 +59,14 @@ void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)
 	CellPosition newPos(newV, pos.HCell()); // same column, new row
 	pGrid->UpdatePlayerCell(pPlayer, newPos);
 }
+
+void Card_SNK::changerows()
+{
+	if ((8 - position.VCell()) < rows)
+		rows = 8  - position.VCell();
+}
+
+
 
 void Card_SNK::save(ofstream& fout)
 {
