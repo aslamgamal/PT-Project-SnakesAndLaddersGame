@@ -10,13 +10,13 @@ class Card_LDR : public NormalCard
 {
 	// Card_LDR Inputs:
 	int rows; // the number of rows to move up
-
+	int rr;
 public:
 	Card_LDR(const CellPosition & pos); // A Constructor takes card position
 
 	virtual bool Canbeadded(Grid* pGrid);
 
-	bool SetRows(int rows); // A setter for the number of rows for any validations
+	void SetRows(int rows); 
 
 	virtual void ReadCardInputs(Grid * pGrid); // Reads the card inputs of Card_LDR which is: "rows", which should be read in "design-mode"
 

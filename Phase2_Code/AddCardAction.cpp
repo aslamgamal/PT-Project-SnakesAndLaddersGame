@@ -104,7 +104,7 @@ void AddCardAction::Execute()
 			return;
 		}
 		CellPosition pos = pCard->GetPosition();
-		if (pos.VCell() < pCard->rr)
+		if (pos.VCell() < pCard->rr && pCard->GetCardCode() == "LDR")
 		{
 			pGrid->PrintErrorMessage("Error");
 			return;

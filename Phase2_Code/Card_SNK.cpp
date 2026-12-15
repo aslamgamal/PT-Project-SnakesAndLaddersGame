@@ -18,15 +18,11 @@ Card_SNK::~Card_SNK()
 {
 }
 
-bool Card_SNK::SetRows(int rows)
+void Card_SNK::SetRows(int rows)
 {
-    int maxRows = NumVerticalCells - 1 - position.VCell();
-
-    if (rows <= 0 || rows > maxRows)
-        return false;
-
-    this->rows = rows;
-    return true;
+	// The number of rows must be positive
+	if (rows > 0)
+		this->rows = rows;
 }
 
 bool Card_SNK::IsValidPlacement(Grid* pGrid) const
@@ -37,25 +33,14 @@ bool Card_SNK::IsValidPlacement(Grid* pGrid) const
 
 void Card_SNK::ReadCardInputs(Grid* pGrid)
 {
-    Input* pInput = pGrid->GetInput();
-    Output* pOutput = pGrid->GetOutput();
+	Input* pInput = pGrid->GetInput();
+	Output* pOutput = pGrid->GetOutput();
 
-    int r;
+	pOutput->PrintMessage("New Card_SNK: Enter its number of rows (> 0) ...");
+	int r = pInput->GetInteger(pOutput);
+	SetRows(r); // Use the setter to perform the validations
 
-    do
-    {
-        int maxRows = NumVerticalCells - 1 - position.VCell();
-
-        pOutput->PrintMessage(
-            "New Card_SNK: Enter number of rows (1 to "
-            + to_string(maxRows) + ") ..."
-        );
-
-        r = pInput->GetInteger(pOutput);
-
-    } while (!SetRows(r));
-
-    pOutput->ClearStatusBar();
+	pOutput->ClearStatusBar();
 }
 
 void Card_SNK::Apply(Grid* pGrid, Player* pPlayer)

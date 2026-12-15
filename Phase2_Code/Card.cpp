@@ -61,6 +61,7 @@ bool Card::Canbeadded(Grid* pGrid)
 {
 	if(position.GetCellNum() == 1 || position.GetCellNum() == 99)
 		return false;
+	
 	return true;
 }
 
