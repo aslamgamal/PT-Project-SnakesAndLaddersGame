@@ -39,6 +39,9 @@ void Card_KNG::Killplayers(Grid* pGrid)
 
 bool Card_KNG::Canbeadded(Grid* pGrid)
 {
+	if (position.GetCellNum() == 1 || position.GetCellNum() == 99)
+		return false;
+	
 	return pGrid->Countcardswithcode("KNG") < 2;
 }
 

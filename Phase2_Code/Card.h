@@ -47,8 +47,8 @@ public:
 	virtual	color GetCellColor() = 0; // Returns the cell background color of the card type
 	virtual Card* copy() const = 0;     //omar made it
 	bool SetPosition(CellPosition& pos); //Omar made it
+	bool IsValidPlacement(Grid* pGrid) const;
 	virtual void save(ofstream& fout);
 	virtual void load(istream& fin);
 	virtual ~Card(); // A Virtual Destructor
 };
-

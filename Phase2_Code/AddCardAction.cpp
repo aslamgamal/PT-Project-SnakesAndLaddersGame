@@ -99,7 +99,7 @@ void AddCardAction::Execute()
 		pCard->setID(pGrid->getnextcardID());
 		// C- Add the card object to its Cell
 		if (!pCard->Canbeadded(pGrid)) {
-			pGrid->PrintErrorMessage("Error: the grid cannot have more than two kings ");
+			pGrid->PrintErrorMessage("Error: the card cannot be added!");
 			delete pCard;
 			return;
 		}
