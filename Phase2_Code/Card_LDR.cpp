@@ -33,19 +33,16 @@ Card_LDR::~Card_LDR(void)
 {
 }
 
-bool Card_LDR::SetRows(int rows)
+void Card_LDR::SetRows(int rows)
 {
-    int maxRows = position.VCell();
+	///TOODO: Make any needed validations (if any)
 
-    if (rows <= 0 || rows > maxRows)
-        return false;
-
-    this->rows = rows;
-    return true;
+	if (rows > 0)  // The number of rows must be positive
+		this->rows = rows;
 }
-
-void Card_LDR::ReadCardInputs(Grid* pGrid)
+void Card_LDR::ReadCardInputs(Grid * pGrid)
 {
+<<<<<<< HEAD
 	Input* pInput = pGrid->GetInput();
 	Output* pOutput = pGrid->GetOutput();
 
@@ -66,6 +63,36 @@ void Card_LDR::ReadCardInputs(Grid* pGrid)
 
 	SetRows(r);
 
+=======
+
+	// == Here are some guideline steps (numbered below) (numbered below) to implement this function ==
+	
+	// 1- Get a Pointer to the Input / Output Interfaces from the Grid
+	Input* pInput = pGrid->GetInput();
+	Output* pOutput = pGrid->GetOutput();
+
+	// 2- Read an Integer from the user using the Input class and set the "rows" data member with it
+	//    Don't forget to first print to a descriptive message
+	
+	pOutput->PrintMessage("New Card_LDR: Enter its number of rows ...");
+	int r = pInput->GetInteger(pOutput);
+	rr = r;
+	CellPosition pos = GetPosition();
+	if (pos.VCell() >= r)
+	{
+		flag = false;
+		return;
+	}
+	SetRows(r); // Use the setter to perform the validations
+	flag = true;
+
+	// [ Note ]:
+	// In Card_LDR, the only card input of Card_LDR is the number of "rows" for the player to move up
+	// Card inputs are the inputs you need to take from the user in the time of adding the Card in the grid in "design mode"
+	// to be able to perform its Apply() action later
+
+	// 3- Clear the status bar
+>>>>>>> parent of 8e203b3 (Refactor SetRows and ReadCardInputs methods)
 
 	pOutput->ClearStatusBar();
 }
