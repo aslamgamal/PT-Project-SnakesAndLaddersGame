@@ -33,11 +33,11 @@ void InputDiceValue::Execute()
 	 if (pGrid->GetEndGame())
 		 return;
 	 Player* p = pGrid->GetCurrentPlayer();
-	if(InVal != 0)
-	{
-		p->Move(pGrid, InVal);
-		pGrid->AdvanceCurrentPlayer();
-	}
+	 if (InVal < 1 || InVal>6)
+		 return;
+	p->Move(pGrid, InVal);
+	pGrid->AdvanceCurrentPlayer();
+	
 }
 
 InputDiceValue::~InputDiceValue()

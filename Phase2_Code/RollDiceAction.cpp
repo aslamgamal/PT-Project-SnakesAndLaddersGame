@@ -17,7 +17,7 @@ void RollDiceAction::ReadActionParameters()
 void RollDiceAction::Execute()
 {
 	Grid* pGrid = pManager->GetGrid();
-		
+	Output* pOut = pManager->GetGrid()->GetOutput();
 	///TODO: Implement this function as mentioned in the guideline steps (numbered below) below
 	ReadActionParameters();
 
@@ -26,7 +26,10 @@ void RollDiceAction::Execute()
 	// 1- Check if the Game is ended (Use the GetEndGame() function of pGrid), if yes, make the appropriate action
 
 	if (pGrid->GetEndGame())
-		pGrid->SetEndGame(true);
+	{
+		pOut->PrintMessage("Game Over! Winner is player: " + pGrid->GetCurrentPlayer()->GetPlayerNum());
+		return;
+	}
 	
 	// -- If not ended, do the following --:
 

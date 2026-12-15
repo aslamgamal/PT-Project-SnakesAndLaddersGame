@@ -28,6 +28,7 @@ public:
 	Cell* GetCell() const;			// A getter for the pCell
 	void SetLives(int lives);		// A setter for the lives
 	int GetLives() const;			// a getter for the lives
+	int GetPlayerNum();
 	void TakeDamage(Grid*pGrid,int d);
 	void SendToStart(Grid* pGrid);
 	void Receivebonus(bool extralife);

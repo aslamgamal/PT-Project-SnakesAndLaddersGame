@@ -41,6 +41,11 @@ int Player::GetLives() const
 	return lives;
 }
 
+int Player::GetPlayerNum()
+{
+	return playerNum;
+}
+
 void Player::TakeDamage(Grid*pGrid,int d)
 {
 	if (lives == 0) {
