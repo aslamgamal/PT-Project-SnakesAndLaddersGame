@@ -33,34 +33,40 @@ Card_LDR::~Card_LDR(void)
 {
 }
 
-void Card_LDR::SetRows(int rows)
+bool Card_LDR::SetRows(int rows)
 {
-	///TOODO: Make any needed validations (if any)
+    int maxRows = position.VCell();
 
-	if (rows > 0)  // The number of rows must be positive
-		this->rows = rows;
+    if (rows <= 0 || rows > maxRows)
+        return false;
+
+    this->rows = rows;
+    return true;
 }
-void Card_LDR::ReadCardInputs(Grid * pGrid)
+
+void Card_LDR::ReadCardInputs(Grid* pGrid)
 {
+    Input* pInput = pGrid->GetInput();
+    Output* pOutput = pGrid->GetOutput();
 
-	// == Here are some guideline steps (numbered below) (numbered below) to implement this function ==
-	
-	// 1- Get a Pointer to the Input / Output Interfaces from the Grid
-	Input* pInput = pGrid->GetInput();
-	Output* pOutput = pGrid->GetOutput();
+    int r;
 
-	// 2- Read an Integer from the user using the Input class and set the "rows" data member with it
-	//    Don't forget to first print to a descriptive message
-	
-	pOutput->PrintMessage("New Card_LDR: Enter its number of rows ...");
-	int r = pInput->GetInteger(pOutput);
-	rr = r;
-	CellPosition pos = GetPosition();
-	if (pos.VCell() >= r)
-	{
-		flag = false;
-		return;
-	}
+    do
+    {
+        int maxRows = position.VCell();
+
+        pOutput->PrintMessage(
+            "New Card_LDR: Enter number of rows (1 to "
+            + to_string(maxRows) + ") ..."
+        );
+
+        r = pInput->GetInteger(pOutput);
+
+    } while (!SetRows(r));
+
+    pOutput->ClearStatusBar();
+}
+
 	SetRows(r); // Use the setter to perform the validations
 	flag = true;
 
