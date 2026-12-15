@@ -20,6 +20,7 @@ public:
 
 	virtual void Apply(Grid* pGrid, Player* pPlayer); // Applies the effect of Card_LDR on the passed Player in "play-mode"
 	                                                  // by moving him up the number of "rows"
+	virtual bool Canbeadded(Grid* pGrid);
 	void save(ofstream& fout);
 	void load(istream& fin);
 	Card* copy() const; // omar made it
